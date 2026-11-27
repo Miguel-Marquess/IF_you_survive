@@ -1,0 +1,9 @@
+27/11/2026 - Nos reunimos em grupo em uma primeira call no meet e definimos o esboço do projeto, traçamos a 
+ideia de um jogo em estilo de arena survival, com a dinâmica do jogador ao entrar em um cenário, ser atacado
+por uma orda de mobs que variam de acordo com o quão avançado ele está no jogo. O usuário deve derrotar essa 
+orda e a medida que consegue, também evolui suas armas e atributos. 
+
+No que foi usado IA até agora ? - A primeiro momento usamos ia somente para entendermos quais os primeiros passos
+a serem dados e para verificação da ortografia dos documentos solicitados pela orientação do trabalho. Pretendemos
+usar ia para entendermos mais sobre assuntos do pygames que ainda não dominamos, mas a principio quisemos dar os primeiros
+passos com o minímo de auxilio possivel da ia
