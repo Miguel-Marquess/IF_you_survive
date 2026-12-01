@@ -1,5 +1,5 @@
 import math
-from abc import ABC, abstractmethod
+from abc import ABC
 
 
 class Entidade(ABC):
@@ -18,7 +18,6 @@ class Entidade(ABC):
         self._largura = largura
         self._altura = altura
 
-    @abstractmethod
     def mover(self, dx, dy, dt):
         """Atualiza a posição da entidade com base na direção (dx, dy) e no tempo (dt)."""
         magnitude = math.hypot(dx, dy)
@@ -30,7 +29,6 @@ class Entidade(ABC):
             self._posicao_x += dx_normalizado * self._velocidade * dt
             self._posicao_y += dy_normalizado * self._velocidade * dt
 
-    @abstractmethod
     def receber_dano(self, dano):
         """Atualiza a vida, quando a entidade recebe dano"""
         if dano > self._vida:
@@ -38,14 +36,12 @@ class Entidade(ABC):
         else:
             self._vida -= dano
 
-    @abstractmethod
     def esta_vivo(self):
         """Retorna valores booleanos para se a entidade esta viva ou morta"""
         if self._vida > 0:
             return True
         return False
 
-    @abstractmethod
     def restaurar_vida(self, quantidade):
         """Restaura a vida com base na quantidade e também verificando da forma correta"""
         if (quantidade + self._vida) > self._vida_maxima:
