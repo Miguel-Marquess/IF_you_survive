@@ -1,74 +1,71 @@
 import math
 
+
 class Entidade:
-    def __init__(self, nome, vida_maxima, velocidade, x=0.0, y=0.0, largura = 32, altura = 32):
+    def __init__(self, nome, vida_maxima, velocidade, x=0.0, y=0.0, largura=32, altura=32):
         if vida_maxima <= 0:
             raise ValueError("A vida_maxima deve ser maior que zero.")
         if velocidade < 0:
             raise ValueError("A velocidade não pode ser negativa")
         if largura <= 0 or altura <= 0:
             raise ValueError("A largura e a altura devem ser maiores que zero.")
-       
-       
-        self.nome = nome
-        self.vida_maxima = vida_maxima
-        self.vida = vida_maxima
-        self.velocidade = velocidade
-        self.x = x
-        self.y = y
-        self.largura = largura
-        self.altura = altura
 
-        # aqui é onde eu defini posição e geometria 
+        self._nome = nome
+        self._vida_maxima = vida_maxima
+        self._vida = vida_maxima
+        self._velocidade = velocidade
+        self._x = x
+        self._y = y
+        self._largura = largura
+        self._altura = altura
+
     @property
     def posicao(self):
-        return (self.x, self.y)
+        return (self._x, self._y)
 
     @posicao.setter
     def posicao(self, valor):
-        self.x, self.y = float(valor[0]), float(valor[1])
+        self._x, self._y = float(valor[0]), float(valor[1])
 
     @property
     def centro(self):
-        return (self.x + self.largura / 2, self.y + self.altura / 2)
+        return (self._x + self._largura / 2, self._y + self._altura / 2)
 
     @property
     def rect(self):
-        return (self.x, self.y, self.largura, self.altura)
+        return (self._x, self._y, self._largura, self._altura)
 
-#aqui vai ficar a implementação do movimento
     def mover(self, direcao, dt):
         """Move a entidade na direção (dx, dy) durante dt segundos a direção
           é normalizada então andar na diagonal não é mais rápido que andar reto  """
-  
-        dx, dy = direcao 
+
+        dx, dy = direcao
         tamanho = math.hypot(dx, dy)
         if tamanho == 0 or dt <= 0:
-            return  # Não há movimento se a direção for zero ou dt for não positivo
-        self.x += (dx / tamanho) * self.velocidade * dt
-        self.y += (dy / tamanho) * self.velocidade * dt
+            return
+        self._x += (dx / tamanho) * self._velocidade * dt
+        self._y += (dy / tamanho) * self._velocidade * dt
 
-#aqui fica as implementaçoes da vida
     def receber_dano(self, valor):
         """reduz a vida de acordo com o valor do dano recebido só que nao pode ficar negativo"""
         if valor < 0:
             raise ValueError("o valor do dano não pode ser negativo")
-        dano_aplicado = min(valor, self.vida)
-        self.vida -= dano_aplicado
+        dano_aplicado = min(valor, self._vida)
+        self._vida -= dano_aplicado
         return dano_aplicado
 
     def curar(self, valor):
         """aumenta a vida de acordo com o valor da cura só que nao pode exceder a vida_maxima"""
         if valor < 0:
             raise ValueError("o valor da cura não pode ser negativo")
-        cura_aplicada = min(valor, self.vida_maxima - self.vida)
-        self.vida += cura_aplicada
+        cura_aplicada = min(valor, self._vida_maxima - self._vida)
+        self._vida += cura_aplicada
         return cura_aplicada
 
     def esta_vivo(self):
-        return self.vida > 0
+        return self._vida > 0
 
     def __repr__(self):
-        return (f"{type(self).__name__}(nome={self.nome!r}, "
-                f"vida={self.vida}/{self.vida_maxima}, "
-                f"posicao=({self.x:.1f}, {self.y:.1f}))")
+        return (f"{type(self).__name__}(nome={self._nome!r}, "
+                f"vida={self._vida}/{self._vida_maxima}, "
+                f"posicao=({self._x:.1f}, {self._y:.1f}))")
