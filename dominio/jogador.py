@@ -108,3 +108,4 @@ class Jogador(Entidade):
             if self._tempo_invulneravel <= 0:
                 self._tempo_invulneravel = 0.0
                 self._invulneravel = False
+

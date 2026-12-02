@@ -1,20 +1,127 @@
-import abc
+
+
+from exceptions.armas_exceptions import Cooldown
+from datetime import datetime
+from random import randint
+from entidade import Entidade
 
 class ArmaCorpoACorpo:
-    pass
+    def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int) -> None:
+        if dano <= 0:
+            raise ValueError('O dano não pode ser menor que 0.')
+        if taxa_critico > 2:
+            raise ValueError('A taxa de critico não pode ser tão alta.')
+        
+        self.__nome = nome
+        self.__dano = dano
+        self.__alcance = alcance
+        self.__tempo_recarga = tempo_recarga
+        self.__ultimo_ataque: datetime = 0
+        self.__taxa_critico = taxa_critico # deve ser um valor entre 0 e 1
+        self.__chance_critico = chance_critico
+        self.__nivel = 1
+
+    @property
+    def nome(self):
+        return self.__nome
+
+    @property
+    def ultimo_ataque(self):
+        return self.__ultimo_ataque
+
+    @ultimo_ataque.setter
+    def ultimo_ataque(self, value: datetime):
+        self.__ultimo_ataque = value
+
+    @property
+    def dano(self):
+        return self.__dano
+
+    @property
+    def alcance(self):
+        return self.__alcance
+
+    @property
+    def tempo_recarga(self):
+        return self.__tempo_recarga
+
+
+    @property
+    def taxa_critico(self):
+        return self.__taxa_critico
+
+    @property
+    def nivel(self):
+        return self.__nivel
+
+    def __aumentar_nivel(self):
+        self.__nivel += 1
+
+
+    def atacar(self, inimigos: list[Entidade]):
+        """
+            Função utilizada para quando um personagem precisar realizar um ataque, seja calculado o dano da arma e se sera possivel realizar o ataque ou não.
+        """
+
+        if (datetime.now() - self.ultimo_ataque).total_seconds() < self.tempo_recarga:
+            # verifica se a arma pode atacar a partir do tempo de recarga
+            raise Cooldown()
+        
+        dano = self.__calcular_critico() * self.dano
+        for inimigo in inimigos:
+            inimigo.receber_dano(dano)
+
+        self.ultimo_ataque = datetime.now()
+
+    def __calcular_critico(self):
+        '''
+            Função que faz um sorteio entre um numero aleatorio e a chance de critico, e se satisfazer, retorna a taxa de critico, se não, 1.
+        '''
+        if randint(0, 100) <= (self.__chance_critico):
+            return self.taxa_critico
+        return 1
+    
+    def melhorar(
+            self, dano: int  = 0, alcance: int  = 0, 
+            diminuir_tempo_recarga: float  = 0, aumentar_critico: float = 0, aumentar_chance_critico: int = 0) -> None:
+        '''
+            Função que sobe o nivel da arma.
+        '''
+        self.__dano += dano
+        self.__alcance += alcance
+        self.__tempo_recarga -= diminuir_tempo_recarga
+        self.__chance_critico += aumentar_chance_critico
+        self.__taxa_critico += aumentar_critico
+
+        self.__aumentar_nivel()
 
 class Espada(ArmaCorpoACorpo):
-    pass
+    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+        super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.65, taxa_critico=1.65, chance_critico=15)
+
+    def melhorar(self):
+        return super().melhorar(dano=3, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
 
 class Martelo(ArmaCorpoACorpo):
-    pass
+    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+        super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.30, taxa_critico=2.0, chance_critico=10)
+
+    def melhorar(self):
+        return super().melhorar(dano=5, alcance=1, diminuir_tempo_recarga=0.05, aumentar_critico=0.010, aumentar_chance_critico=1)
 
 class Lanca(ArmaCorpoACorpo):
-    pass
+    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+        super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.95, taxa_critico=1.6, chance_critico=12)
+
+    def melhorar(self):
+        return super().melhorar(dano=3, alcance=5, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=1)
 
 class Machado(ArmaCorpoACorpo):
-    pass
+    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+        super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=1.05, taxa_critico=1.8, chance_critico=15)
 
+    def melhorar(self):
+        return super().melhorar(dano=4, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
 
 
 
