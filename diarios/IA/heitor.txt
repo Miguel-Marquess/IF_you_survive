@@ -1,0 +1,2 @@
+01/12/2026 Implementei o menu inicial do jogo ja com os assets como a imagem de fundo da tela inicial, ja com o nome do jogo ao fundo usando a fonte do cinzel.tff,organizei eles de uma forma simples e facil de explicar
+e criei a classe botão e o menu inicial usando o pygame.
