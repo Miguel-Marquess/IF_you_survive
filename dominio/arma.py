@@ -3,7 +3,7 @@
 from exceptions.armas_exceptions import Cooldown
 from datetime import datetime
 from random import randint
-from entidade import Entidade
+from dominio.entidade import Entidade
 
 class ArmaCorpoACorpo:
     def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int) -> None:
