@@ -1,5 +1,5 @@
 from dominio.entidade import Entidade
-
+from exceptions.armas_exceptions import Cooldown
 
 class Jogador(Entidade):
     def __init__(
@@ -69,7 +69,13 @@ class Jogador(Entidade):
         """Inicia o ataque utilizando a arma equipada."""
         if self._arma_atual is None:
             return
-        self._arma_atual.atacar(self, inimigos)
+        try:
+            self._arma_atual.atacar(inimigos)
+            if self.dano_bonus > 0:
+                for inimigo in inimigos:
+                    inimigo.receber_dano(self.dano_bonus)
+        except Cooldown:
+            pass
 
     def ganhar_experiencia(self, valor):
         """Adiciona XP e sobe de nível quando atingir o necessário."""
