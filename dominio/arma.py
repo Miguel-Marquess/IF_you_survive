@@ -16,7 +16,7 @@ class ArmaCorpoACorpo:
         self.__dano = dano
         self.__alcance = alcance
         self.__tempo_recarga = tempo_recarga
-        self.__ultimo_ataque: datetime = 0
+        self.__ultimo_ataque: datetime = datetime.min
         self.__taxa_critico = taxa_critico # deve ser um valor entre 0 e 1
         self.__chance_critico = chance_critico
         self.__nivel = 1
@@ -96,28 +96,31 @@ class ArmaCorpoACorpo:
         self.__aumentar_nivel()
 
 class Espada(ArmaCorpoACorpo):
-    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+    def __init__(self):
         super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.65, taxa_critico=1.65, chance_critico=15)
 
     def melhorar(self):
         return super().melhorar(dano=3, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
 
+
 class Martelo(ArmaCorpoACorpo):
-    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+    def __init__(self):
         super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.30, taxa_critico=2.0, chance_critico=10)
 
     def melhorar(self):
         return super().melhorar(dano=5, alcance=1, diminuir_tempo_recarga=0.05, aumentar_critico=0.010, aumentar_chance_critico=1)
 
+
 class Lanca(ArmaCorpoACorpo):
-    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+    def __init__(self):
         super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.95, taxa_critico=1.6, chance_critico=12)
 
     def melhorar(self):
         return super().melhorar(dano=3, alcance=5, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=1)
 
+
 class Machado(ArmaCorpoACorpo):
-    def __init__(self, nome, dano, alcance, tempo_recarga, taxa_critico, chance_critico):
+    def __init__(self):
         super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=1.05, taxa_critico=1.8, chance_critico=15)
 
     def melhorar(self):
