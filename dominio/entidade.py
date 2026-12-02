@@ -1,3 +1,4 @@
+
 import math
 
 
@@ -6,10 +7,11 @@ class Entidade:
         if vida_maxima <= 0:
             raise ValueError("A vida_maxima deve ser maior que zero.")
         if velocidade < 0:
-            raise ValueError("A velocidade não pode ser negativa")
+            raise ValueError("A velocidade não pode ser negativa.")
         if largura <= 0 or altura <= 0:
             raise ValueError("A largura e a altura devem ser maiores que zero.")
 
+        # Atributos protegidos
         self._nome = nome
         self._vida_maxima = vida_maxima
         self._vida = vida_maxima
@@ -19,6 +21,7 @@ class Entidade:
         self._largura = largura
         self._altura = altura
 
+    # Posição e geometria
     @property
     def posicao(self):
         return (self._x, self._y)
@@ -29,43 +32,63 @@ class Entidade:
 
     @property
     def centro(self):
-        return (self._x + self._largura / 2, self._y + self._altura / 2)
+        return (
+            self._x + self._largura / 2,
+            self._y + self._altura / 2
+        )
 
     @property
     def rect(self):
         return (self._x, self._y, self._largura, self._altura)
 
+    # Movimento
     def mover(self, direcao, dt):
-        """Move a entidade na direção (dx, dy) durante dt segundos a direção
-          é normalizada então andar na diagonal não é mais rápido que andar reto  """
+        """Move a entidade na direção indicada durante dt segundos."""
 
         dx, dy = direcao
         tamanho = math.hypot(dx, dy)
+
         if tamanho == 0 or dt <= 0:
             return
+
         self._x += (dx / tamanho) * self._velocidade * dt
         self._y += (dy / tamanho) * self._velocidade * dt
 
+    #limita a entidade dentro da arena 
+    def limitar_a_arena(self, largura_arena, altura_arena):
+        """aqui ele impede que a entidade saia da arena"""
+        self._x = max(0, min(self._x, largura_arena - self._largura))
+        self._y = max(0, min(self._y, altura_arena - self._altura))
+
+    # Vida
     def receber_dano(self, valor):
-        """reduz a vida de acordo com o valor do dano recebido só que nao pode ficar negativo"""
+        """Reduz a vida sem permitir que ela fique negativa."""
+
         if valor < 0:
-            raise ValueError("o valor do dano não pode ser negativo")
+            raise ValueError("O valor do dano não pode ser negativo.")
+
         dano_aplicado = min(valor, self._vida)
         self._vida -= dano_aplicado
+
         return dano_aplicado
 
     def curar(self, valor):
-        """aumenta a vida de acordo com o valor da cura só que nao pode exceder a vida_maxima"""
+        """Recupera a vida sem ultrapassar a vida máxima."""
+
         if valor < 0:
-            raise ValueError("o valor da cura não pode ser negativo")
+            raise ValueError("O valor da cura não pode ser negativo.")
+
         cura_aplicada = min(valor, self._vida_maxima - self._vida)
         self._vida += cura_aplicada
+
         return cura_aplicada
 
     def esta_vivo(self):
         return self._vida > 0
 
     def __repr__(self):
-        return (f"{type(self).__name__}(nome={self._nome!r}, "
-                f"vida={self._vida}/{self._vida_maxima}, "
-                f"posicao=({self._x:.1f}, {self._y:.1f}))")
+        return (
+            f"{type(self).__name__}(nome={self._nome!r}, "
+            f"vida={self._vida}/{self._vida_maxima}, "
+            f"posicao=({self._x:.1f}, {self._y:.1f}))"
+        )
