@@ -36,11 +36,6 @@ class Entidade:
             self._x + self._largura / 2,
             self._y + self._altura / 2
         )
-
-    @property
-    def rect(self):
-        return (self._x, self._y, self._largura, self._altura)
-
     # Movimento
     def mover(self, direcao, dt):
         """Move a entidade na direção indicada durante dt segundos."""
@@ -92,3 +87,4 @@ class Entidade:
             f"vida={self._vida}/{self._vida_maxima}, "
             f"posicao=({self._x:.1f}, {self._y:.1f}))"
         )
+

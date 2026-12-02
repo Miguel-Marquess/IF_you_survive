@@ -4,6 +4,7 @@ from exceptions.armas_exceptions import Cooldown
 from datetime import datetime
 from random import randint
 from dominio.entidade import Entidade
+import pygame
 
 class ArmaCorpoACorpo:
     def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int) -> None:
@@ -17,13 +18,26 @@ class ArmaCorpoACorpo:
         self.__alcance = alcance
         self.__tempo_recarga = tempo_recarga
         self.__ultimo_ataque: datetime = datetime.min
-        self.__taxa_critico = taxa_critico # deve ser um valor entre 0 e 1
+        self.__taxa_critico = taxa_critico # deve ser um valor entre 1 e 2
         self.__chance_critico = chance_critico
         self.__nivel = 1
+        self.__rect_jogador = None
+
 
     @property
     def nome(self):
         return self.__nome
+    
+    @property
+    def rect_jogador(self):
+        return self.__rect_jogador
+
+    @rect_jogador.setter
+    def rect_jogador(self, value):
+        if value:
+            self.__rect_arma = pygame.Rect(0, 0, value.width, value.height)
+            self.__rect_arma.left = value.right
+            self.__rect_arma.centery = value.centery
 
     @property
     def ultimo_ataque(self):
@@ -58,7 +72,7 @@ class ArmaCorpoACorpo:
         self.__nivel += 1
 
 
-    def atacar(self, inimigos: list[Entidade]):
+    def atacar(self, inimigos: list[Entidade], dano_jogador):
         """
             Função utilizada para quando um personagem precisar realizar um ataque, seja calculado o dano da arma e se sera possivel realizar o ataque ou não.
         """
@@ -67,7 +81,7 @@ class ArmaCorpoACorpo:
             # verifica se a arma pode atacar a partir do tempo de recarga
             raise Cooldown()
         
-        dano = self.__calcular_critico() * self.dano
+        dano = (self.__calcular_critico() * self.dano) + dano_jogador
         for inimigo in inimigos:
             inimigo.receber_dano(dano)
 
@@ -94,6 +108,10 @@ class ArmaCorpoACorpo:
         self.__taxa_critico += aumentar_critico
 
         self.__aumentar_nivel()
+
+
+    def draw(self, screen):
+        pygame.draw.rect(screen, (255, 0, 0), self.__rect_arma)
 
 class Espada(ArmaCorpoACorpo):
     def __init__(self):
