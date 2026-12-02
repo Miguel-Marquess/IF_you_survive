@@ -1,0 +1,2 @@
+class Cooldown(Exception):
+    pass
