@@ -71,6 +71,9 @@ class Jogador(Entidade):
             return
         try:
             self._arma_atual.atacar(inimigos)
+            if self.dano_bonus > 0:
+                for inimigo in inimigos:
+                    inimigo.receber_dano(self.dano_bonus)
         except Cooldown:
             pass
 
