@@ -145,3 +145,8 @@ class Jogador(Entidade):
 
         if direcao != (0, 0):
             self.direcao = direcao
+            
+    def draw(self, screen):
+        screen.blit(self.imagem_atual, self.rect)
+        if self.arma_atual:
+            self.arma_atual.draw(screen)
