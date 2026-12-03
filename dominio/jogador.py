@@ -1,3 +1,4 @@
+import pygame
 from dominio.entidade import Entidade
 from exceptions.armas_exceptions import Cooldown
 import pygame
@@ -132,3 +133,15 @@ class Jogador(Entidade):
         screen.blit(self.imagem_atual, self.rect)
         if self.arma_atual:
             self.arma_atual.draw(screen)
+    def mover_pelo_teclado(self, dt, largura_arena, altura_arena):
+        """Lê WASD/setas, move o jogador e o mantém dentro da arena."""
+        teclas = pygame.key.get_focused()
+        dx = int(teclas[pygame.K_d] or teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_a] or teclas[pygame.K_LEFT])
+        dy = int(teclas[pygame.K_s] or teclas[pygame.K_DOWN]) - int(teclas[pygame.K_w] or teclas[pygame.K_UP])
+        direcao = (dx, dy)
+
+        self.mover(direcao, dt)
+        self.limitar_a_arena(largura_arena, altura_arena)
+
+        if direcao != (0, 0):
+            self.direcao = direcao
