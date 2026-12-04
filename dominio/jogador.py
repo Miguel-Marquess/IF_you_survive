@@ -25,10 +25,17 @@ class Jogador(Entidade):
         self._experiencia = experiencia
         self._experiencia_necessaria = experiencia_necessaria
         self._arma_atual = arma_atual
+        
         self._dano_bonus = dano_bonus
         self._invulneravel = invulneravel
         self._tempo_invulneravel = 0.0
         self._direcao = direcao
+        self.imagem = pygame.image.load('sprites/jogador/0.png').convert_alpha()
+        self.imagem_direita = pygame.transform.scale(self.imagem, (int(self.imagem.get_width() * 0.5), int(self.imagem.get_height() * 0.5)))
+        self.rect = self.imagem_direita.get_rect(topleft=(self._x, self._y))
+        self.imagem_esquerda = pygame.transform.flip(self.imagem_direita, True, False)
+        self.imagem_atual = self.imagem_direita
+        
 
     @property
     def nivel(self):
@@ -45,6 +52,10 @@ class Jogador(Entidade):
     @property
     def arma_atual(self):
         return self._arma_atual
+
+    @arma_atual.setter
+    def arma_atual(self, value):
+        self.__arma_atual = value
 
     @property
     def dano_bonus(self):
@@ -65,13 +76,14 @@ class Jogador(Entidade):
     def equipar_arma(self, arma):
         """Substitui a arma equipada."""
         self._arma_atual = arma
+        self._arma_atual.rect_jogador = self.rect
 
     def atacar(self, inimigos=None):
         """Inicia o ataque utilizando a arma equipada."""
         if self._arma_atual is None:
             return
         try:
-            self._arma_atual.atacar(inimigos)
+            self._arma_atual.atacar(inimigos, self.dano)
             if self.dano_bonus > 0:
                 for inimigo in inimigos:
                     inimigo.receber_dano(self.dano_bonus)
@@ -115,10 +127,10 @@ class Jogador(Entidade):
             if self._tempo_invulneravel <= 0:
                 self._tempo_invulneravel = 0.0
                 self._invulneravel = False
-
+            
     def mover_pelo_teclado(self, dt, largura_arena, altura_arena):
         """Lê WASD/setas, move o jogador e o mantém dentro da arena."""
-        teclas = pygame.key.get_focused()
+        teclas = pygame.key.get_pressed()
         dx = int(teclas[pygame.K_d] or teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_a] or teclas[pygame.K_LEFT])
         dy = int(teclas[pygame.K_s] or teclas[pygame.K_DOWN]) - int(teclas[pygame.K_w] or teclas[pygame.K_UP])
         direcao = (dx, dy)
@@ -128,3 +140,13 @@ class Jogador(Entidade):
 
         if direcao != (0, 0):
             self.direcao = direcao
+            if self.direcao != 0:
+                if direcao[0] == 1:
+                    self.imagem_atual = self.imagem_direita
+                else:
+                    self.imagem_atual = self.imagem_esquerda
+            
+    def draw(self, screen):
+        screen.blit(self.imagem_atual, self.rect)
+        if self.arma_atual:
+            self.arma_atual.draw(screen, self.direcao, self.rect)

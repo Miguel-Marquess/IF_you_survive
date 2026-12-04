@@ -21,6 +21,7 @@ def main():
                 rodando = False
 
         jogador.mover_pelo_teclado(dt, LARGURA_ARENA, ALTURA_ARENA)
+        
         tela.fill((30, 30, 30))
         pygame.draw.rect(tela, (0, 200, 80), jogador.rect)
         pygame.display.flip()
