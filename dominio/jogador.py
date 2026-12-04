@@ -127,15 +127,10 @@ class Jogador(Entidade):
             if self._tempo_invulneravel <= 0:
                 self._tempo_invulneravel = 0.0
                 self._invulneravel = False
-
-    def draw(self, screen):
-        screen.blit(self.imagem_atual, self.rect)
-        if self.arma_atual:
-            self.arma_atual.draw(screen)
             
     def mover_pelo_teclado(self, dt, largura_arena, altura_arena):
         """Lê WASD/setas, move o jogador e o mantém dentro da arena."""
-        teclas = pygame.key.get_focused()
+        teclas = pygame.key.get_pressed()
         dx = int(teclas[pygame.K_d] or teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_a] or teclas[pygame.K_LEFT])
         dy = int(teclas[pygame.K_s] or teclas[pygame.K_DOWN]) - int(teclas[pygame.K_w] or teclas[pygame.K_UP])
         direcao = (dx, dy)
@@ -145,8 +140,13 @@ class Jogador(Entidade):
 
         if direcao != (0, 0):
             self.direcao = direcao
+            if self.direcao != 0:
+                if direcao[0] == 1:
+                    self.imagem_atual = self.imagem_direita
+                else:
+                    self.imagem_atual = self.imagem_esquerda
             
     def draw(self, screen):
         screen.blit(self.imagem_atual, self.rect)
         if self.arma_atual:
-            self.arma_atual.draw(screen)
+            self.arma_atual.draw(screen, self.direcao, self.rect)

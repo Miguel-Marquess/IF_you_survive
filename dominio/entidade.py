@@ -49,6 +49,9 @@ class Entidade:
         self._x += (dx / tamanho) * self._velocidade * dt
         self._y += (dy / tamanho) * self._velocidade * dt
 
+        self.rect.x = self._x
+        self.rect.y = self._y
+
     #limita a entidade dentro da arena 
     def limitar_a_arena(self, largura_arena, altura_arena):
         """aqui ele impede que a entidade saia da arena"""

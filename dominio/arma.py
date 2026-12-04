@@ -5,6 +5,8 @@ from datetime import datetime
 from random import randint
 from dominio.entidade import Entidade
 import pygame
+import math
+
 
 class ArmaCorpoACorpo:
     def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int) -> None:
@@ -22,6 +24,7 @@ class ArmaCorpoACorpo:
         self.__chance_critico = chance_critico
         self.__nivel = 1
         self.__rect_jogador = None
+        self.__direcao_arma = (0.0, 0.0)
 
 
     @property
@@ -35,9 +38,11 @@ class ArmaCorpoACorpo:
     @rect_jogador.setter
     def rect_jogador(self, value):
         if value:
-            self.__rect_arma = pygame.Rect(0, 0, value.width, value.height)
-            self.__rect_arma.left = value.right
-            self.__rect_arma.centery = value.centery
+            self.__rect_arma = pygame.Rect(0, 0, self.alcance, value.height)
+
+    @property
+    def direcao_arma(self):
+        return self.__direcao_arma
 
     @property
     def ultimo_ataque(self):
@@ -110,7 +115,20 @@ class ArmaCorpoACorpo:
         self.__aumentar_nivel()
 
 
-    def draw(self, screen):
+    def draw(self, screen, direcao_jogador, hitbox_jogador):
+        dx, dy = direcao_jogador
+        if dx < 0:
+            self.__rect_arma.right = hitbox_jogador.left
+            self.__rect_arma.centery = hitbox_jogador.centery
+        elif dy > 0:
+            self.__rect_arma.top = hitbox_jogador.bottom
+            self.__rect_arma.centerx = hitbox_jogador.centerx
+        elif dx > 0:
+            self.__rect_arma.left = hitbox_jogador.right
+            self.__rect_arma.centery = hitbox_jogador.centery
+        else:
+            self.__rect_arma.bottom = hitbox_jogador.top
+            self.__rect_arma.centerx = hitbox_jogador.centerx
         pygame.draw.rect(screen, (255, 0, 0), self.__rect_arma)
 
 class Espada(ArmaCorpoACorpo):
