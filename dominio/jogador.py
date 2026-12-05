@@ -118,7 +118,7 @@ class Jogador(Entidade):
 
     def mover_pelo_teclado(self, dt, largura_arena, altura_arena):
         """Lê WASD/setas, move o jogador e o mantém dentro da arena."""
-        teclas = pygame.key.get_focused()
+        teclas = pygame.key.get_pressed()
         dx = int(teclas[pygame.K_d] or teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_a] or teclas[pygame.K_LEFT])
         dy = int(teclas[pygame.K_s] or teclas[pygame.K_DOWN]) - int(teclas[pygame.K_w] or teclas[pygame.K_UP])
         direcao = (dx, dy)
