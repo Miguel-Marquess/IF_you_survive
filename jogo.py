@@ -1,8 +1,11 @@
 import pygame
 from dominio.jogador import Jogador
+from dominio.arma import Lanca
 
 LARGURA_ARENA = 800
 ALTURA_ARENA = 600
+
+lanca = Lanca()
 
 def main():
     pygame.init()
@@ -11,6 +14,7 @@ def main():
     relogio = pygame.time.Clock()
 
     jogador = Jogador(x=LARGURA_ARENA / 2, y=ALTURA_ARENA / 2)
+    jogador.equipar_arma(lanca)
 
     rodando = True
     while rodando:
@@ -23,7 +27,7 @@ def main():
         jogador.mover_pelo_teclado(dt, LARGURA_ARENA, ALTURA_ARENA)
         
         tela.fill((30, 30, 30))
-        pygame.draw.rect(tela, (0, 200, 80), jogador.rect)
+        jogador.draw(tela)
         pygame.display.flip()
 
     pygame.quit()
