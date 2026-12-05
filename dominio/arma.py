@@ -129,7 +129,8 @@ class ArmaCorpoACorpo:
         else:
             self.__rect_arma.bottom = hitbox_jogador.top
             self.__rect_arma.centerx = hitbox_jogador.centerx
-        pygame.draw.rect(screen, (255, 0, 0), self.__rect_arma)
+            
+        pygame.draw.rect(screen, (255, 255, 255), self.__rect_arma, width=1)
 
 class Espada(ArmaCorpoACorpo):
     def __init__(self):

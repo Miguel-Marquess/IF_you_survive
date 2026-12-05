@@ -35,7 +35,7 @@ class Jogador(Entidade):
         self.rect = self.imagem_direita.get_rect(topleft=(self._x, self._y))
         self.imagem_esquerda = pygame.transform.flip(self.imagem_direita, True, False)
         self.imagem_atual = self.imagem_direita
-        
+
 
     @property
     def nivel(self):
