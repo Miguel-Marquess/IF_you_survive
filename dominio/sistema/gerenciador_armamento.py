@@ -16,8 +16,8 @@ class EscolhaArma:
     @armas.setter
     def armas(self, value: list[ArmaCorpoACorpo]):
         entre_cartas = 20
-        y = self.__altura_arena//2
-        posicao_card = 170
+        y = self.__altura_arena // 2
+        posicao_card = 90
 
         for arma in value:
             self.__armas[arma.nome] = {}
@@ -45,7 +45,7 @@ class EscolhaArma:
                 texto = self._fonte.render(f'{atributo} : {valor}', True, (255, 255, 255))
                 self.__armas[arma.nome]['status_melhora'][atributo] = texto
 
-class GerenciadorArmamento(Alertante, EscolhaArma):
+class GerenciadorArmamento(EscolhaArma, Alertante):
     def __init__(self, largura_arena, altura_arena, tela, fonte, jogador):
         super().__init__(largura_arena, altura_arena, fonte=fonte)
         self.__screen = tela

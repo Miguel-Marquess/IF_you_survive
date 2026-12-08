@@ -1,5 +1,5 @@
 from dominio.fase import Fase
-from abc import ABC, abstractmethod
+from abc import abstractmethod, ABC
 
 class GerenciadorFases:
 
@@ -43,12 +43,6 @@ class GerenciadorFases:
         """responsavel por inicar a fase"""
         self._fase_atual.iniciar(self._jogador)
         
-        """Atualiza duração, cenário e gerenciador de inimigos para a fase atual."""
-        self._duracao_fase = self._duracao_base + (self._fase_atual - 1) * 5.0
-
-        if self._cenario is not None:
-            self._cenario.atualizar_fase(self._fase_atual)
-
         if self._gerenciador_inimigos is not None:
             self._gerenciador_inimigos.configurar_fase(self._fase_atual.numero)
             
@@ -83,7 +77,6 @@ class GerenciadorFases:
         self._fase_atual.atualizar(dt)
 
         if self._fase_atual.concluida:
-            self.avancar_fase()
             self.avancar_fase()
 
 class Alertante(ABC):

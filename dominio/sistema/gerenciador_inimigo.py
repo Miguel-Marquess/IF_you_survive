@@ -51,6 +51,7 @@ class GerenciadorInimigo:
 
         if fase == 1:
             self._inimigos_permitidos = [Esqueleto]
+            
 
         elif fase == 2:
             self._inimigos_permitidos = [Esqueleto, Zumbi]
