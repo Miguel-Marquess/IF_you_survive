@@ -1,5 +1,6 @@
 from dominio.entidade import Entidade
 import math
+import pygame
 
 
 class Inimigo(Entidade):
@@ -8,6 +9,7 @@ class Inimigo(Entidade):
         nome,
         vida_maxima,
         velocidade,
+        caminho_imagem=None,
         x=0.0,
         y=0.0,
         largura=32,
@@ -24,6 +26,10 @@ class Inimigo(Entidade):
         self._velocidade_ataque = velocidade_ataque
         self._distancia_ataque = distancia_ataque
         self._tempo_ataque = 0.0
+        self._caminho_imagem = caminho_imagem
+        self._imagem = None
+        
+        self.carregar_imagem()
 
     @property
     def dano(self):
@@ -50,6 +56,16 @@ class Inimigo(Entidade):
         """Retorna o controle do tempo desde o último ataque"""
         return self._tempo_ataque
 
+    @property
+    def caminho_imagem(self):
+        """Retorna o caminho da imagem do inimigo."""
+        return self._caminho_imagem
+
+    @property
+    def imagem(self):
+        """Retorna a imagem carregada do inimigo."""
+        return self._imagem
+
     def perseguir_jogador(self, jogador, dt):
         """Algoritmo para o inimigo perseguir o jogador"""
         self._tempo_ataque += dt
@@ -58,6 +74,33 @@ class Inimigo(Entidade):
 
         if math.hypot(dx, dy) > self._distancia_ataque:
             self.mover((dx, dy), dt)
+            
+    def carregar_imagem(self):
+        """Carrega e redimensiona o sprite do inimigo."""
+
+        if self._caminho_imagem is None:
+            return
+
+        try:
+            self._imagem = pygame.image.load(
+                self._caminho_imagem
+            ).convert_alpha()
+
+            self._imagem = pygame.transform.scale(
+                self._imagem,
+                (self._largura, self._altura)
+            )
+
+        except (FileNotFoundError, pygame.error):
+            self._imagem = None
+            
+    def desenhar(self, tela):
+        """Desenha o inimigo na tela."""
+
+        if self._imagem is not None:
+            tela.blit(self._imagem, self.hitbox.topleft)
+        else:
+            pygame.draw.rect(tela, (200, 40, 40), self.hitbox)
 
     def atacar(self, jogador):
         """Aplica dano ao jogador quando estiver dentro do alcance e recarregado."""
@@ -94,6 +137,7 @@ class Esqueleto(Inimigo):
             nome="Esqueleto",
             vida_maxima=45,
             velocidade=135.0,
+            caminho_imagem="sprites/inimigos/esqueleto.png",
             x=x,
             y=y,
             largura=32,
@@ -113,6 +157,7 @@ class Zumbi(Inimigo):
             nome="Zumbi",
             vida_maxima=130,
             velocidade=65.0,
+            caminho_imagem="sprites/inimigos/zumbi.png",
             x=x,
             y=y,
             largura=36,
@@ -132,6 +177,7 @@ class Vampiro(Inimigo):
             nome="Vampiro",
             vida_maxima=85,
             velocidade=165.0,
+            caminho_imagem="sprites/inimigos/vampiro.png",
             x=x,
             y=y,
             largura=32,
