@@ -1,11 +1,14 @@
 
 from abc import ABC, abstractmethod
 from exceptions.armas_exceptions import Cooldown
+import abc
 from datetime import datetime
 from random import randint
-from dominio.entidade import Entidade
+
 import pygame
 
+from dominio.entidade import Entidade
+from exceptions.armas_exceptions import Cooldown
 
 
 class Melhoravel(ABC):
