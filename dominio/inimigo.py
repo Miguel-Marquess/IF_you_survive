@@ -77,6 +77,13 @@ class Inimigo(Entidade):
         """Indica que o inimigo foi derrotado e retorna a experiência fornecida."""
         self._vida = 0
         return self._experiencia_fornecida
+    
+    def aumentar_status(self):
+        self._vida_maxima += 1.5
+        self._vida += 1.5
+        self._dano += 0.5
+        self._experiencia_fornecida += 1
+        
             
 
 class Esqueleto(Inimigo):
