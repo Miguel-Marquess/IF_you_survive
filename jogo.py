@@ -4,6 +4,7 @@ from dominio.cenario import Cenario
 from dominio.jogador import Jogador
 from dominio.sistema.gerenciador_fase import GerenciadorFases
 from dominio.sistema.gerenciador_inimigo import GerenciadorInimigo
+from menu_inicial import MenuInicial
 from tela_derrota import TelaDerrota, formatar_tempo
 
 LARGURA_ARENA = 800
@@ -13,6 +14,7 @@ FPS = 60
 COR_TEXTO = (240, 240, 240)
 
 # Estados do jogo
+MENU = "menu"
 JOGANDO = "jogando"
 DERROTA = "derrota"
 
@@ -38,6 +40,11 @@ class Jogo:
             "sprites/cenario/arena.png"
         )
 
+        self.menu = MenuInicial(
+            LARGURA_ARENA,
+            ALTURA_ARENA
+        )
+
         self.tela_derrota = TelaDerrota(
             LARGURA_ARENA,
             ALTURA_ARENA
@@ -47,6 +54,7 @@ class Jogo:
         self.rodando = True
 
         self.novo_jogo()
+        self.estado = MENU  # o jogo abre no menu inicial
 
     def novo_jogo(self):
         """Começa uma partida do zero."""
@@ -91,6 +99,16 @@ class Jogo:
 
             if evento.type == pygame.QUIT:
                 self.rodando = False
+
+            elif self.estado == MENU:
+
+                acao = self.menu.tratar_evento(evento)
+
+                if acao == "iniciar":
+                    self.novo_jogo()
+
+                elif acao == "sair":
+                    self.rodando = False
 
             elif self.estado == JOGANDO:
 
@@ -139,6 +157,11 @@ class Jogo:
             self._entrar_em_derrota()
 
     def desenhar(self):
+
+        if self.estado == MENU:
+            self.menu.desenhar(self.tela)
+            pygame.display.flip()
+            return
 
         self.cenario.desenhar(self.tela)
 
