@@ -1,2 +1,4 @@
-01/12/2026 Implementei o menu inicial do jogo ja com os assets como a imagem de fundo da tela inicial, ja com o nome do jogo ao fundo usando a fonte do cinzel.tff,organizei eles de uma forma simples e facil de explicar
-e criei a classe botão e o menu inicial usando o pygame.
+01/12/2026 Implementei o menu inicial do jogo, já com os assets: a imagem de fundo da tela inicial e o nome do jogo ao fundo, usando a fonte cinzel.ttf. Organizei tudo de uma forma simples e fácil de explicar.
+Também criei a classe Botao e o menu inicial usando o pygame. O botão recebe o texto, a posição central, o tamanho e a fonte, e guarda as cores de fundo, borda e texto, com cores diferentes quando o mouse passa por cima (hover). Ele tem métodos para verificar se o mouse está em cima e se o botão foi clicado com o botão esquerdo, o que deixa o menu fácil de entender e de reaproveitar em outras telas.
+O resultado ficou um menu limpo e funcional, com visual coerente com o tema do jogo. Utilizei um pouco da ajuda da IA (Claude) na implementação, principalmente para tirar dúvidas e organizar o código.
+
