@@ -1,23 +1,43 @@
 import pygame
 from dominio.jogador import Jogador
-from dominio.arma import Lanca
+from dominio.sistema.gerenciador_armamento import GerenciadorArmamento
+from dominio.sistema.gerenciador_fase import GerenciadorFases
+from dominio.arma import Lanca, Martelo, Machado, Espada
 
+pygame.init()
 LARGURA_ARENA = 800
 ALTURA_ARENA = 600
+tela = pygame.display.set_mode((LARGURA_ARENA, ALTURA_ARENA))
+
 
 lanca = Lanca()
+martelo = Martelo()
+machado = Machado()
+espada = Espada()
 
 def main():
-    pygame.init()
-    tela = pygame.display.set_mode((LARGURA_ARENA, ALTURA_ARENA))
     pygame.display.set_caption("IF You Survive")
     relogio = pygame.time.Clock()
+
+    pygame.font.init()
+
+    fonte_armas = pygame.font.Font(
+    'sprites/cinzel.ttf',
+    15
+    )
 
     jogador = Jogador(x=LARGURA_ARENA / 2, y=ALTURA_ARENA / 2)
     jogador.equipar_arma(lanca)
 
     inimigos = []  # ainda tenho que ligar à lista de inimigos do gerenciador de fases
     
+
+    gerenciador_fase = GerenciadorFases()
+    gerenciador_armamento = GerenciadorArmamento(largura_arena=LARGURA_ARENA, altura_arena=ALTURA_ARENA, tela=tela, fonte=fonte_armas, jogador=jogador)
+    gerenciador_armamento.armas = [espada, lanca, machado, martelo]
+
+    gerenciador_fase.registrar_ouvinte(gerenciador_armamento)
+
     rodando = True
     while rodando:
         dt = relogio.tick(60) / 1000

@@ -85,7 +85,15 @@ class Jogador(ColisaoMixin, Entidade):
 
     def equipar_arma(self, arma):
         """Substitui a arma equipada."""
+        if self.arma_atual:
+            self.desequipar()
+            
         self._arma_atual = arma
+        self._arma_atual.rect_jogador = self.rect
+        self._arma_atual._equipada = True
+
+    def desequipar(self):
+        self.arma_atual._equipada = False
 
     def atacar(self, inimigos=()):
         """Ataque manual usa a última direção e o alcance/dano da arma equipada
