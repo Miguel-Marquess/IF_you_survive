@@ -1,18 +1,17 @@
 from dominio.fase import Fase
+from abc import abstractmethod, ABC
+
 
 class GerenciadorFases:
 
-    def __init__(self, jogador, gerenciador_inimigos=None):
+    def __init__(self, gerenciador_inimigos=None):
 
-        self._jogador = jogador
         self._fase_atual = Fase(1)
         self._tempo_total_partida = 0.0
         self._ouvintes_fim_fase = []
         self._gerenciador_inimigos = gerenciador_inimigos
-        
-        self._carregar_configuracoes_fase()
 
-        
+        self._carregar_configuracoes_fase()
 
     @property
     def fase_atual(self):
@@ -37,14 +36,17 @@ class GerenciadorFases:
     @property
     def ouvintes_fim_fase(self):
         return tuple(self._ouvintes_fim_fase)
-    
+
     def _carregar_configuracoes_fase(self):
-        """responsavel por inicar a fase"""
-        self._fase_atual.iniciar(self._jogador)
-        
+        """Responsável por iniciar a fase."""
+
+        self._fase_atual.iniciar()
+
         if self._gerenciador_inimigos is not None:
-            self._gerenciador_inimigos.configurar_fase(self._fase_atual.numero)
-            
+            self._gerenciador_inimigos.configurar_fase(
+                self._fase_atual.numero
+            )
+
     def avancar_fase(self):
         """Executa a transição automática para a próxima fase."""
 
@@ -57,14 +59,16 @@ class GerenciadorFases:
         for ouvinte in self._ouvintes_fim_fase:
             ouvinte.receber_aviso(self._fase_atual.numero)
 
-
     def tempo_restante_fase(self):
         """Retorna o tempo restante até o fim da fase."""
+
         return self._fase_atual.tempo_restante()
-    
+
     def registrar_ouvinte(self, entidade):
+        """Registra uma entidade para receber avisos."""
+
         self._ouvintes_fim_fase.append(entidade)
-    
+
     def atualizar(self, dt):
         """Atualiza o tempo da partida e verifica a transição de fase."""
 
@@ -77,3 +81,10 @@ class GerenciadorFases:
 
         if self._fase_atual.concluida:
             self.avancar_fase()
+
+
+class Alertante(ABC):
+
+    @abstractmethod
+    def receber_aviso(self, fase):
+        pass

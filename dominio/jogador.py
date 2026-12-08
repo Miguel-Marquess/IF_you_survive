@@ -36,7 +36,7 @@ class Jogador(ColisaoMixin, Entidade):
         self._invulneravel = invulneravel
         self._tempo_invulneravel = 0.0
         self._direcao = direcao
-        self.imagem = pygame.image.load('sprites/jogador/0.png').convert_alpha()
+        self.imagem = pygame.image.load('assets/sprites/jogador/0.png').convert_alpha()
         self.imagem_direita = pygame.transform.scale(self.imagem, (int(self.imagem.get_width() * 0.5), int(self.imagem.get_height() * 0.5)))
         self.rect = self.imagem_direita.get_rect(topleft=(self._x, self._y))
         self.imagem_esquerda = pygame.transform.flip(self.imagem_direita, True, False)
@@ -85,7 +85,15 @@ class Jogador(ColisaoMixin, Entidade):
 
     def equipar_arma(self, arma):
         """Substitui a arma equipada."""
+        if self.arma_atual:
+            self.desequipar()
+            
         self._arma_atual = arma
+        self._arma_atual.rect_jogador = self.rect
+        self._arma_atual._equipada = True
+
+    def desequipar(self):
+        self.arma_atual._equipada = False
 
     def atacar(self, inimigos=()):
         """Ataque manual usa a última direção e o alcance/dano da arma equipada

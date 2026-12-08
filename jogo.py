@@ -2,9 +2,12 @@ import pygame
 
 from dominio.cenario import Cenario
 from dominio.jogador import Jogador
+from dominio.arma import Espada, Lanca, Machado, Martelo
 from dominio.sistema.gerenciador_fase import GerenciadorFases
 from dominio.sistema.gerenciador_inimigo import GerenciadorInimigo
+from dominio.sistema.gerenciador_armamento import GerenciadorArmamento
 from tela_derrota import TelaDerrota, formatar_tempo
+from menu_inicial import MenuInicial
 
 LARGURA_ARENA = 800
 ALTURA_ARENA = 600
@@ -13,6 +16,8 @@ FPS = 60
 COR_TEXTO = (240, 240, 240)
 
 # Estados do jogo
+MENU = "menu"
+ESCOLHA_ARMA = "escolha_arma"
 JOGANDO = "jogando"
 DERROTA = "derrota"
 
@@ -31,11 +36,21 @@ class Jogo:
         self.relogio = pygame.time.Clock()
         self.fonte = pygame.font.Font(None, 28)
 
+        self.fonte_armas = pygame.font.Font(
+            "assets/fontes/cinzel.ttf",
+            15
+        )
+
+        self.menu_inicial = MenuInicial(
+            LARGURA_ARENA,
+            ALTURA_ARENA
+        )
+
         self.cenario = Cenario(
             "Arena",
             LARGURA_ARENA,
             ALTURA_ARENA,
-            "sprites/cenario/arena.png"
+            "assets/sprites/cenario/arena.png"
         )
 
         self.tela_derrota = TelaDerrota(
@@ -45,8 +60,7 @@ class Jogo:
 
         self.recorde = 0
         self.rodando = True
-
-        self.novo_jogo()
+        self.estado = MENU
 
     def novo_jogo(self):
         """Começa uma partida do zero."""
@@ -63,11 +77,36 @@ class Jogo:
         )
 
         self.gerenciador_fases = GerenciadorFases(
-            self.jogador,
             self.gerenciador_inimigos
         )
 
-        self.estado = JOGANDO
+        self.gerenciador_armamento = GerenciadorArmamento(
+            largura_arena=LARGURA_ARENA,
+            altura_arena=ALTURA_ARENA,
+            tela=self.tela,
+            fonte=self.fonte_armas,
+            jogador=self.jogador
+        )
+
+        # Cria novas armas a cada partida
+        self.gerenciador_armamento.armas = [
+            Espada(),
+            Lanca(),
+            Machado(),
+            Martelo()
+        ]
+
+        # Registra o gerenciador de armamento como ouvinte
+        self.gerenciador_fases.registrar_ouvinte(
+            self.gerenciador_armamento
+        )
+
+        # Solicita a escolha da primeira arma
+        self.gerenciador_armamento.receber_aviso(
+            self.gerenciador_fases.fase_atual
+        )
+
+        self.estado = ESCOLHA_ARMA
 
     def _entrar_em_derrota(self):
         """Congela a partida e prepara a tela de derrota."""
@@ -91,6 +130,27 @@ class Jogo:
 
             if evento.type == pygame.QUIT:
                 self.rodando = False
+                return
+
+            elif self.estado == MENU:
+
+                acao = self.menu_inicial.tratar_evento(evento)
+
+                if acao == "iniciar":
+                    self.novo_jogo()
+
+                elif acao == "sair":
+                    self.rodando = False
+                    return
+
+            elif self.estado == ESCOLHA_ARMA:
+
+                escolheu = self.gerenciador_armamento.tratar_evento(
+                    evento
+                )
+
+                if escolheu:
+                    self.estado = JOGANDO
 
             elif self.estado == JOGANDO:
 
@@ -114,8 +174,10 @@ class Jogo:
 
                 elif acao == TelaDerrota.SAIR:
                     self.rodando = False
+                    return
 
     def atualizar(self, dt):
+        """Atualiza a partida somente enquanto estiver jogando."""
 
         if self.estado != JOGANDO:
             return
@@ -133,25 +195,40 @@ class Jogo:
             dt
         )
 
-        self.gerenciador_fases.atualizar(dt)
-
+        # Verifica se o jogador morreu antes de avançar a fase
         if not self.jogador.esta_vivo():
             self._entrar_em_derrota()
+            return
+
+        self.gerenciador_fases.atualizar(dt)
+
+        # Verifica se uma nova escolha de arma foi solicitada
+        if self.gerenciador_armamento.aguardando_escolha:
+            self.estado = ESCOLHA_ARMA
 
     def desenhar(self):
 
-        self.cenario.desenhar(self.tela)
+        if self.estado == MENU:
 
-        # Desenha os sprites dos inimigos
-        for inimigo in self.gerenciador_inimigos.inimigos:
-            inimigo.desenhar(self.tela)
+            self.menu_inicial.desenhar(self.tela)
 
-        self.jogador.draw(self.tela)
+        elif self.estado == ESCOLHA_ARMA:
 
-        self._desenhar_hud()
+            self.gerenciador_armamento.desenhar()
 
-        if self.estado == DERROTA:
-            self.tela_derrota.desenhar(self.tela)
+        else:
+
+            self.cenario.desenhar(self.tela)
+
+            for inimigo in self.gerenciador_inimigos.inimigos:
+                inimigo.desenhar(self.tela)
+
+            self.jogador.draw(self.tela)
+
+            self._desenhar_hud()
+
+            if self.estado == DERROTA:
+                self.tela_derrota.desenhar(self.tela)
 
         pygame.display.flip()
 
@@ -178,6 +255,10 @@ class Jogo:
             )
 
             self.processar_eventos()
+
+            if not self.rodando:
+                break
+
             self.atualizar(dt)
             self.desenhar()
 
