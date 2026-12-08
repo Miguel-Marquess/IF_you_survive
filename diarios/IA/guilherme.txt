@@ -1,0 +1,28 @@
+Data e hora: 30/11/2026, 00:35
+Ferramenta e modelo: Gemini (Hydrogen)
+
+Prompt (literal): "Me ajude a entender com que funcionaria a movimentação da minha classe entidade no pygame"
+Resposta (resumo): A movimentação, acontece em 2 sentidos, x e y, x é na horizontal e y na vertical, onde x = 1 vai para direita e x = -1 é para esquerda, 
+da mesma forma isso ocorre com y, e temos tambem o t, que é o tempo desde do ultimo frame, além disso ele me explicou um termo sobre magnitude, que é quando um botão
+D e W ao mesmo tempo, nessa situação o personagem anda na diagonal com uma velocidade mais vantajosa.
+
+Data e hora: 30/11/2026, 01:05
+Ferramenta e modelo: Gemini (Hydrogen)
+
+Prompt (literal): "Me explique melhor essa magnitudade "
+Resposta (resumo): é o tamanho ou comprimento numérico de um vetor, independentemente da direção para onde ele aponta
+simplificando, a magnitude é a distancia entre o x e o y, e ela é calculada pela forma de raiz quadrada de x elevado ao quadrado + y elevado ao quadrado.
+
+Data e hora: 07/12/2026, 21:28
+Ferramenta e modelo: ChatGPT(GPT 6.2)
+
+Prompt (literal): "Me ajude a entender como posso fazer com que os inimigos apareçam em locais aleatorios da arenha "
+Resposta (resumo): O gerenciador de inimigos deve receber as dimensões da arena, depois disto faça um algoritimo que sortei a posição com uma base limite 
+do tamanho da arena, usando a biblioteca random, lembre támbem de que para fazer os inimigos aparecer justamente na borda, basta usar 0 e o valor máximo.
+
+Data e hora: 07/12/2026, 22:48
+Ferramenta e modelo: ChatGPT(GPT 6.2)
+
+Prompt (literal): "Me ajude a entender a classe random "
+Resposta (resumo):O módulo `random` em Python é utilizado para realizar sorteios e gerar números pseudoaleatórios. 
+A função `randint()` sorteia números inteiros dentro de um intervalo, enquanto `random()` gera números decimais entre 0 e 1. A função `choice()` sorteia um elemento de uma lista, e `choices()` permite realizar sorteios com diferentes pesos de probabilidade. Já `shuffle()` embaralha os elementos de uma lista e `sample()` sorteia elementos sem repetir posições. Para utilizar essas funções, é necessário importar o módulo com `import random`.
