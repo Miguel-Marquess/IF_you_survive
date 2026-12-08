@@ -53,6 +53,11 @@ class Jogo:
             "assets/sprites/cenario/arena.png"
         )
 
+        self.menu = MenuInicial(
+            LARGURA_ARENA,
+            ALTURA_ARENA
+        )
+
         self.tela_derrota = TelaDerrota(
             LARGURA_ARENA,
             ALTURA_ARENA
@@ -151,6 +156,16 @@ class Jogo:
 
                 if escolheu:
                     self.estado = JOGANDO
+
+            elif self.estado == MENU:
+
+                acao = self.menu.tratar_evento(evento)
+
+                if acao == "iniciar":
+                    self.novo_jogo()
+
+                elif acao == "sair":
+                    self.rodando = False
 
             elif self.estado == JOGANDO:
 
