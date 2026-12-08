@@ -14,15 +14,20 @@ class Jogador(Entidade):
         nivel=1,
         experiencia=0,
         experiencia_necessaria=100,
+        recorde=0,
         arma_atual=None,
         dano_bonus=0,
         invulneravel=False,
         direcao=(1.0, 0.0),
     ):
+        if recorde < 0:
+            raise ValueError("O recorde não pode ser negativo.")
+
         super().__init__(nome, vida_maxima, velocidade, x, y, largura, altura)
         self._nivel = nivel
         self._experiencia = experiencia
         self._experiencia_necessaria = experiencia_necessaria
+        self._recorde = recorde
         self._arma_atual = arma_atual
         self._dano_bonus = dano_bonus
         self._invulneravel = invulneravel
@@ -40,6 +45,10 @@ class Jogador(Entidade):
     @property
     def experiencia_necessaria(self):
         return self._experiencia_necessaria
+
+    @property
+    def recorde(self):
+        return self._recorde
 
     @property
     def arma_atual(self):
@@ -106,6 +115,13 @@ class Jogador(Entidade):
             self._tempo_invulneravel = 0.5  # Meio segundo de proteção após levar golpe
 
         return dano_aplicado
+
+    def registrar_morte(self, fase_atual):
+        """Atualiza o recorde com a fase em que o jogador morreu."""
+        if fase_atual < 1:
+            raise ValueError("A fase atual não pode ser negativa.")
+
+        self._recorde = max(self._recorde, fase_atual)
 
     def atualizar(self, dt):
         """Atualiza o tempo de invulnerabilidade a cada frame do jogo."""

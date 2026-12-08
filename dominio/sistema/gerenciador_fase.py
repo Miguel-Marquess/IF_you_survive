@@ -1,90 +1,134 @@
-class GerenciadorFases:
-    def __init__(self, duracao_fase=30.0, gerenciador_inimigos=None, cenario=None):
-        if duracao_fase <= 0:
-            raise ValueError("A duração da fase deve ser maior que zero.")
-        
-        self._fase_atual = 1
-        self._duracao_base = float(duracao_fase)
-        self._duracao_fase = float(duracao_fase)
-        self._tempo_decorrido_fase = 0.0
-        self._tempo_total_partida = 0.0
-        self._fase_concluida = False
-        self._ouvintes_fim_fase = []
-        self._gerenciador_inimigos = gerenciador_inimigos
-        self._cenario = cenario
+from dominio.inimigo import Esqueleto, Zumbi, Vampiro
+import random
 
-        self._carregar_configuracoes_fase()
+
+class GerenciadorInimigo:
+
+    def __init__(self, largura, altura):
+        """Método construtor."""
+        self._largura_arena = largura
+        self._altura_arena = altura
+
+        self._inimigos = []
+        self._inimigos_permitidos = [Esqueleto]
+        self._fase_atual = 1
+        self._intervalo_spawn = 3.0
+        self._tempo_spawn = 0.0
+        self._limite_inimigos = 10
+
+    @property
+    def inimigos(self):
+        """Retorna a lista de inimigos."""
+        return tuple(self._inimigos)
 
     @property
     def fase_atual(self):
-        """Retorna o número da fase atual."""
-        return self._fase_atual 
+        """Retorna a fase atual."""
+        return self._fase_atual
 
     @property
-    def duracao_fase(self):
-        """Retorna a duração total da fase em segundos."""
-        return self._duracao_fase
+    def intervalo_spawn(self):
+        """Retorna o intervalo de spawn."""
+        return self._intervalo_spawn
 
     @property
-    def tempo_decorrido_fase(self):
-        """Retorna o tempo já decorrido na fase atual em segundos."""
-        return self._tempo_decorrido_fase
+    def limite_inimigos(self):
+        """Retorna o limite de inimigos."""
+        return self._limite_inimigos
 
-    @property
-    def tempo_total_partida(self):
-        """Retorna o tempo total decorrido na partida em segundos."""
-        return self._tempo_total_partida
+    def configurar_fase(self, fase):
+        """Configura a dificuldade da fase atual."""
 
-    @property
-    def fase_concluida(self):
-        """Retorna True se a fase atual foi concluída, caso contrário False."""
-        return self._fase_concluida
+        if fase < 1:
+            raise ValueError("A fase deve ser maior ou igual a 1.")
 
-    @property
-    def ouvintes_fim_fase(self):
-        """Retorna a lista de ouvintes notificados ao final da fase."""
-        return self._ouvintes_fim_fase
-    
-    @property
-    def cenario(self):
-        """Retorna o objeto Cenario."""
-        return self._cenario
-    
-    def _carregar_configuracoes_fase(self):
-        """Atualiza duração, cenário e gerenciador de inimigos para a fase atual."""
-        self._duracao_fase = 30 + (self._fase_atual - 1) * 5.0
+        fase_anterior = self._fase_atual
+        self._fase_atual = fase
 
-        if self._cenario is not None:
-            self._cenario.atualizar_fase(self._fase_atual)
+        self._intervalo_spawn = max(0.5, 3.0 - (fase - 1) * 0.5)
 
-        if self._gerenciador_inimigos is not None:
-            self._gerenciador_inimigos.configurar_fase(self._fase_atual)
-            
-    def avancar_fase(self):
-        """Executa a transição automática para a próxima fase."""
-        self._fase_atual += 1
-        self._tempo_decorrido_fase = 0.0
-        self._fase_concluida = False
+        self._limite_inimigos = min(50, 10 + (fase - 1) * 5)
 
-        self._carregar_configuracoes_fase()
+        if fase == 1:
+            self._inimigos_permitidos = [Esqueleto]
 
-        for ouvinte in self._ouvintes_fim_fase:
-            ouvinte.receber_aviso(self._fase_atual)
+        elif fase == 2:
+            self._inimigos_permitidos = [Esqueleto, Zumbi]
 
-    def tempo_restante_fase(self):
-        """Retorna o tempo restante até o fim da fase."""
-        return max(0.0, self._duracao_fase - self._tempo_decorrido_fase)
-    
-    def registrar_ouvinte(self, entidade):
-        self._ouvintes_fim_fase.append(entidade)
-    
-    def atualizar(self, dt):
-        if dt < 0:
-            raise ValueError("O dt delta deve ser maior ou igual a zero.")
-        
-        self._tempo_decorrido_fase += dt
-        self._tempo_total_partida += dt
-        
-        if self._tempo_decorrido_fase >= self._duracao_fase:
+        elif fase > 5:
+            self._inimigos_permitidos = [Esqueleto, Zumbi, Vampiro]
 
-            self.avancar_fase()
+        if fase > 9 and fase > fase_anterior:
+            for inimigo in self._inimigos:
+                if inimigo.esta_vivo():
+                    inimigo.aumentar_status()
+
+    def _gerar_posicao(self):
+        """Gera uma posição aleatória nas bordas da arena."""
+
+        largura = self._largura_arena - 36
+        altura = self._altura_arena - 36
+
+        borda = random.choice(["cima", "baixo", "esquerda", "direita"])
+
+        if borda == "cima":
+            x = random.randint(0, largura)
+            y = 0
+
+        elif borda == "baixo":
+            x = random.randint(0, largura)
+            y = altura
+
+        elif borda == "esquerda":
+            x = 0
+            y = random.randint(0, altura)
+
+        elif borda == "direita":
+            x = largura
+            y = random.randint(0, altura)
+
+        return x, y
+
+    def gerar_inimigo(self):
+        """Gera um novo inimigo na arena."""
+
+        if len(self._inimigos) >= self._limite_inimigos:
+            return
+
+        tipo_inimigo = random.choice(self._inimigos_permitidos)
+
+        x, y = self._gerar_posicao()
+
+        inimigo = tipo_inimigo(x, y)
+
+        if self._fase_atual > 9:
+            for i in range(self._fase_atual - 9):
+                inimigo.aumentar_status()
+
+        self._inimigos.append(inimigo)
+
+    def remover_derrotados(self):
+        """Remove os inimigos derrotados da arena."""
+
+        inimigos_vivos = []
+
+        for inimigo in self._inimigos:
+            if inimigo.esta_vivo():
+                inimigos_vivos.append(inimigo)
+
+        self._inimigos = inimigos_vivos
+
+    def atualizar(self, jogador, dt):
+        """Atualiza os inimigos ativos na arena."""
+
+        self.remover_derrotados()
+
+        self._tempo_spawn += dt
+
+        if self._tempo_spawn >= self._intervalo_spawn:
+            self.gerar_inimigo()
+            self._tempo_spawn = 0.0
+
+        for inimigo in self._inimigos:
+            inimigo.perseguir_jogador(jogador, dt)
+            inimigo.atacar(jogador)
