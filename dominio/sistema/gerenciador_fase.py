@@ -1,4 +1,5 @@
 from dominio.fase import Fase
+from abc import abstractmethod, ABC
 
 class GerenciadorFases:
 
@@ -77,3 +78,9 @@ class GerenciadorFases:
 
         if self._fase_atual.concluida:
             self.avancar_fase()
+
+class Alertante(ABC):
+
+    @abstractmethod
+    def receber_aviso(self, fase):
+        pass

@@ -37,7 +37,6 @@ class Fase:
     def arma(self):
         return self._arma
     
-    
     def definir_arma(self, jogador):
         tipo = random.choice(self._armas_permitidas)
         self._arma = tipo()
@@ -46,7 +45,8 @@ class Fase:
     def iniciar(self, jogador):
         self._tempo_decorrido = 0.0
         self._concluida = False
-        self.definir_arma(jogador)
+        if self._numero == 1:
+            self.definir_arma(jogador)
         
     def atualizar(self, dt):
         if dt < 0:
