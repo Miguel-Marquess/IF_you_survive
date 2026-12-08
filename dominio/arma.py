@@ -1,5 +1,3 @@
-
-from abc import ABC, abstractmethod
 from exceptions.armas_exceptions import Cooldown
 from datetime import datetime
 from random import randint
@@ -7,15 +5,8 @@ from dominio.entidade import Entidade
 import pygame
 
 
-
-class Melhoravel(ABC):
-
-    @abstractmethod
-    def valores_melhoria(self):
-            pass
-
-class ArmaCorpoACorpo(Melhoravel):
-    def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int, image) -> None:
+class ArmaCorpoACorpo:
+    def __init__(self, nome: str, dano: int, alcance: int, tempo_recarga: float, taxa_critico: float, chance_critico: int) -> None:
         if dano <= 0:
             raise ValueError('O dano não pode ser menor que 0.')
         if taxa_critico > 2:
@@ -30,20 +21,10 @@ class ArmaCorpoACorpo(Melhoravel):
         self.__chance_critico = chance_critico
         self.__nivel = 1
         self.__direcao_arma = (0.0, 0.0)
-        self.__nivel_maximo = 5
-        self.__image = pygame.transform.scale(image, (int(image.get_width() * 0.05), int(image.get_height() * 0.05)))
-        self._equipada = False
 
     @property
     def nome(self):
         return self.__nome
-
-    @property
-    def nivel_maximo(self):
-        return True if self.__nivel_maximo == self.nivel else False
-    
-    def __implementar_nivel_maximo(self, value):
-        self.__nivel_maximo = value
 
     @property
     def direcao_arma(self):
@@ -64,10 +45,6 @@ class ArmaCorpoACorpo(Melhoravel):
     @property
     def alcance(self):
         return self.__alcance
-
-    @property
-    def image(self):
-        return self.__image
 
     @property
     def tempo_recarga(self):
@@ -136,32 +113,13 @@ class ArmaCorpoACorpo(Melhoravel):
         '''
             Função que sobe o nivel da arma.
         '''
-        if not self.nivel_maximo:
-            self.__dano += dano
-            self.__alcance += alcance
-            self.__tempo_recarga -= diminuir_tempo_recarga
-            self.__chance_critico += aumentar_chance_critico
-            self.__taxa_critico += aumentar_critico
+        self.__dano += dano
+        self.__alcance += alcance
+        self.__tempo_recarga -= diminuir_tempo_recarga
+        self.__chance_critico += aumentar_chance_critico
+        self.__taxa_critico += aumentar_critico
 
-            self.__aumentar_nivel()
-
-    def info_arma(self):
-        return {
-            'dano': self.dano,
-            'taxa de critico': f'{self.taxa_critico:.2f}',
-            'alcance': self.alcance,
-            'cooldown': f'{self.tempo_recarga:.2f}'
-        }
-
-    def info_melhora(self):
-        melhorias = self.valores_melhoria()
-
-        return {
-            'dano': f'+{melhorias["dano"]}',
-            'taxa de crítico': f'+{melhorias["taxa_critico"]}',
-            'alcance': f'+{melhorias["alcance"]}',
-            'cooldown': f'-{melhorias["cooldown"]}',
-        }
+        self.__aumentar_nivel()
 
     def draw(self, screen, direcao_jogador, hitbox_jogador):
         area = self.area_ataque(direcao_jogador, hitbox_jogador)
@@ -170,64 +128,31 @@ class ArmaCorpoACorpo(Melhoravel):
 
 class Espada(ArmaCorpoACorpo):
     def __init__(self):
-        super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.65, taxa_critico=1.65, chance_critico=15, image=pygame.image.load('sprites/armas/espada.png').convert_alpha())
+        super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.65, taxa_critico=1.65, chance_critico=15)
 
     def melhorar(self):
         return super().melhorar(dano=3, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
 
-    def valores_melhoria(self):
-        return {
-            'dano': 3,
-            'alcance': 2,
-            'taxa_critico': 0.05,
-            'cooldown': 0.04,
-        }
-
 
 class Martelo(ArmaCorpoACorpo):
     def __init__(self):
-        super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.30, taxa_critico=2.0, chance_critico=10, image=pygame.image.load('sprites/armas/martelo.png').convert_alpha())
+        super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.30, taxa_critico=2.0, chance_critico=10)
 
     def melhorar(self):
         return super().melhorar(dano=5, alcance=1, diminuir_tempo_recarga=0.05, aumentar_critico=0.010, aumentar_chance_critico=1)
 
-    def valores_melhoria(self):
-        return {
-            'dano': 5,
-            'alcance': 1,
-            'taxa_critico': 0.010,
-            'cooldown': 0.05,
-        }
-
 
 class Lanca(ArmaCorpoACorpo):
     def __init__(self):
-        super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.95, taxa_critico=1.6, chance_critico=12, image=pygame.image.load('sprites/armas/lanca.png').convert_alpha())
-
+        super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.95, taxa_critico=1.6, chance_critico=12)
 
     def melhorar(self):
         return super().melhorar(dano=3, alcance=5, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=1)
 
-    def valores_melhoria(self):
-        return {
-            'dano': 3,
-            'alcance': 5,
-            'taxa_critico': 0.05,
-            'cooldown': 0.04,
-        }
-
 
 class Machado(ArmaCorpoACorpo):
     def __init__(self):
-        super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=1.05, taxa_critico=1.8, chance_critico=15, image=pygame.image.load('sprites/armas/machado.png').convert_alpha())
+        super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=1.05, taxa_critico=1.8, chance_critico=15)
 
     def melhorar(self):
         return super().melhorar(dano=4, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
-
-    def valores_melhoria(self):
-        return {
-            'dano': 4,
-            'alcance': 2,
-            'taxa_critico': 0.05,
-            'cooldown': 0.04,
-        }
