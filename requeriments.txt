@@ -1,4 +1,0 @@
-Package   Version
---------- -------
-pip       24.0
-pygame-ce 2.5.8
