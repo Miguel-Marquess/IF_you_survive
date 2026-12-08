@@ -25,4 +25,30 @@ Ferramenta e modelo: ChatGPT(GPT 6.2)
 
 Prompt (literal): "Me ajude a entender a classe random "
 Resposta (resumo):O módulo `random` em Python é utilizado para realizar sorteios e gerar números pseudoaleatórios. 
-A função `randint()` sorteia números inteiros dentro de um intervalo, enquanto `random()` gera números decimais entre 0 e 1. A função `choice()` sorteia um elemento de uma lista, e `choices()` permite realizar sorteios com diferentes pesos de probabilidade. Já `shuffle()` embaralha os elementos de uma lista e `sample()` sorteia elementos sem repetir posições. Para utilizar essas funções, é necessário importar o módulo com `import random`.
+A função `randint()` sorteia números inteiros dentro de um intervalo, enquanto `random()` gera números decimais entre 0 e 1. A função `choice()` sorteia um elemento de uma lista, e `choices()` permite realizar sorteios com diferentes pesos de probabilidade. 
+Já `shuffle()` embaralha os elementos de uma lista e `sample()` sorteia elementos sem repetir posições. Para utilizar essas funções, é necessário importar o módulo com `import random`.
+
+Data e hora: 08/12/2026, 16:10
+Ferramenta e modelo: Gemini (Hydrogen)
+
+Prompt (literal): "Me ensine a como carregar uma imagem de fundo no pygame"
+Resposta (resumo):"Para preparar uma imagem no Pygame, você começa carregando o arquivo na memória com `pygame.image.load()`, 
+utilizando `os.path.join()` 
+caso o arquivo esteja dentro de subpastas para garantir compatibilidade entre diferentes sistemas operacionais. Logo em seguida, 
+é essencial otimizar a performance convertendo o formato de pixels da imagem: aplique `.convert()` para imagens totalmente opacas, como planos de fundo, 
+ou `.convert_alpha()` para manter a transparência de elementos como personagens. 
+Por fim, caso seja necessário ajustar as dimensões, utilize `pygame.transform.scale()` passando a largura e a altura desejadas
+ como o tamanho exato da janela no caso de um fundo , sempre atento à proporção original para evitar que a imagem fique distorcida."
+
+
+Data e hora: 08/12/2026, 16:17
+Ferramenta e modelo: Gemini (Hydrogen)
+
+Prompt (literal): "Me ajude a entender como funciona as exceções aqui nop python"
+Resposta (resumo): "O tratamento de exceções em Python evita que o programa quebre quando ocorre um erro durante a execução. 
+Funciona com quatro blocos: você coloca o código arriscado no try se algo falhar, o except captura o erro específico 
+(como ValueError ou ZeroDivisionError) e trata o problema sem travar o sistema. 
+Opcionalmente, o else roda apenas se tudo der certo no try, e o finally executa sempre ao final (com ou sem erro),
+ sendo ideal para fechar arquivos ou conexões.
+  Além de capturar falhas, você pode forçar erros propositalmente usando raise quando uma regra do seu código for violada,
+   ou criar seus próprios tipos de erro herdando da classe Exception."
