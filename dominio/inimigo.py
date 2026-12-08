@@ -1,4 +1,4 @@
-from entidade import Entidade
+from dominio.entidade import Entidade
 import math
 
 
