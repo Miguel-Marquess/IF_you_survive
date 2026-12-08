@@ -1,6 +1,5 @@
-
 import math
-
+import pygame
 
 class Entidade:
     def __init__(self, nome, vida_maxima, velocidade, x=0.0, y=0.0, largura=32, altura=32):
@@ -36,6 +35,12 @@ class Entidade:
             self._x + self._largura / 2,
             self._y + self._altura / 2
         )
+    
+    @property
+    def hitbox(self):
+        """Retângulo da entidade, usado pelo sistema de colisões."""
+        return pygame.Rect(self._x, self._y, self._largura, self._altura)
+    
     # Movimento
     def mover(self, direcao, dt):
         """Move a entidade na direção indicada durante dt segundos."""

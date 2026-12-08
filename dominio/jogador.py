@@ -64,7 +64,7 @@ class Jogador(Entidade):
 
     @arma_atual.setter
     def arma_atual(self, value):
-        self.__arma_atual = value
+        self._arma_atual = value
 
     @property
     def dano_bonus(self):
@@ -85,19 +85,19 @@ class Jogador(Entidade):
     def equipar_arma(self, arma):
         """Substitui a arma equipada."""
         self._arma_atual = arma
-        self._arma_atual.rect_jogador = self.rect
 
-    def atacar(self, inimigos=None):
-        """Inicia o ataque utilizando a arma equipada."""
-        if self._arma_atual is None:
-            return
-        try:
-            self._arma_atual.atacar(inimigos, self.dano)
-            if self.dano_bonus > 0:
-                for inimigo in inimigos:
-                    inimigo.receber_dano(self.dano_bonus)
-        except Cooldown:
-            pass
+    def atacar(self, inimigos=()):
+        """Ataque manual usa a última direção e o alcance/dano da arma equipada
+        Respeita o tempo de recarga. Envia a região de ataque ao sistema de
+        colisões (retângulo x retângulo) e aplica o dano apenas aos inimigos
+        atingidos. Retorna a lista de inimigos atingidos ([] se não atacou) """
+        if self._arma_atual is None or not self._arma_atual.pode_atacar():
+            return []
+
+        area = self._arma_atual.area_ataque(self._direcao, self.rect)
+        atingidos = [i for i in inimigos if area.colliderect(i.hitbox)]
+        self._arma_atual.atacar(atingidos, self._dano_bonus)
+        return atingidos
 
     def ganhar_experiencia(self, valor):
         """Adiciona XP e sobe de nível quando atingir o necessário."""
@@ -161,6 +161,9 @@ class Jogador(Entidade):
                     self.imagem_atual = self.imagem_direita
                 else:
                     self.imagem_atual = self.imagem_esquerda
+        
+        self.limitar_a_arena(largura_arena, altura_arena)
+        self.rect.topleft = (self._x, self._y)
             
     def draw(self, screen):
         screen.blit(self.imagem_atual, self.rect)

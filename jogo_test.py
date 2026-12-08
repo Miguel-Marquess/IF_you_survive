@@ -5,22 +5,17 @@ from dominio.arma import Espada, Lanca
 pygame.init()
 
 screen = pygame.display.set_mode((1000, 700))
-
+pygame.display.set_caption("Teste de Ataque")
 
 running = True
 
-jogador = Jogador(x=1000/2, y=700/2)
-espada = Espada()
-lanca = Lanca()
-jogador.equipar_arma(lanca)
+jogador = Jogador(x=400, y=300)
+jogador.equipar_arma(Lanca())
 
 clock = pygame.time.Clock()
-FPS = 60
-dt = 1 / FPS
 
 LARGURA_ARENA = 800
 ALTURA_ARENA = 600
-
 
 while running:
     screen.fill((0, 0, 0))
@@ -30,9 +25,13 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+            atingidos = jogador.atacar([])
+            print("Ataque executado. Inimigos atingidos:", len(atingidos))
+
     jogador.mover_pelo_teclado(dt, LARGURA_ARENA, ALTURA_ARENA)
     jogador.draw(screen)
 
-    pygame.display.flip() # atualiza a tela com o frame atual
+    pygame.display.flip()
 
 pygame.quit()

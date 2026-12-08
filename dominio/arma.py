@@ -1,11 +1,8 @@
-
-
 from exceptions.armas_exceptions import Cooldown
 from datetime import datetime
 from random import randint
 from dominio.entidade import Entidade
 import pygame
-import math
 
 
 class ArmaCorpoACorpo:
@@ -14,31 +11,20 @@ class ArmaCorpoACorpo:
             raise ValueError('O dano não pode ser menor que 0.')
         if taxa_critico > 2:
             raise ValueError('A taxa de critico não pode ser tão alta.')
-        
+
         self.__nome = nome
         self.__dano = dano
         self.__alcance = alcance
         self.__tempo_recarga = tempo_recarga
         self.__ultimo_ataque: datetime = datetime.min
-        self.__taxa_critico = taxa_critico # deve ser um valor entre 1 e 2
+        self.__taxa_critico = taxa_critico  # deve ser um valor entre 1 e 2
         self.__chance_critico = chance_critico
         self.__nivel = 1
-        self.__rect_jogador = None
         self.__direcao_arma = (0.0, 0.0)
-
 
     @property
     def nome(self):
         return self.__nome
-    
-    @property
-    def rect_jogador(self):
-        return self.__rect_jogador
-
-    @rect_jogador.setter
-    def rect_jogador(self, value):
-        if value:
-            self.__rect_arma = pygame.Rect(0, 0, self.alcance, value.height)
 
     @property
     def direcao_arma(self):
@@ -64,7 +50,6 @@ class ArmaCorpoACorpo:
     def tempo_recarga(self):
         return self.__tempo_recarga
 
-
     @property
     def taxa_critico(self):
         return self.__taxa_critico
@@ -76,16 +61,38 @@ class ArmaCorpoACorpo:
     def __aumentar_nivel(self):
         self.__nivel += 1
 
+    def area_ataque(self, direcao, hitbox_jogador):
+        """Retorna o Rect da região de ataque, à frente do jogador, com o comprimento igual ao alcance da arma."""
+        dx, dy = direcao
+        if dx < 0:
+            area = pygame.Rect(0, 0, self.alcance, hitbox_jogador.height)
+            area.right = hitbox_jogador.left
+            area.centery = hitbox_jogador.centery
+        elif dy > 0:
+            area = pygame.Rect(0, 0, hitbox_jogador.width, self.alcance)
+            area.top = hitbox_jogador.bottom
+            area.centerx = hitbox_jogador.centerx
+        elif dx > 0:
+            area = pygame.Rect(0, 0, self.alcance, hitbox_jogador.height)
+            area.left = hitbox_jogador.right
+            area.centery = hitbox_jogador.centery
+        else:
+            area = pygame.Rect(0, 0, hitbox_jogador.width, self.alcance)
+            area.bottom = hitbox_jogador.top
+            area.centerx = hitbox_jogador.centerx
+        return area
 
-    def atacar(self, inimigos: list[Entidade], dano_jogador):
+    def pode_atacar(self):
+        """Indica se o tempo de recarga já terminou."""
+        return (datetime.now() - self.ultimo_ataque).total_seconds() >= self.tempo_recarga
+
+    def atacar(self, inimigos: list[Entidade], dano_jogador=0):
         """
             Função utilizada para quando um personagem precisar realizar um ataque, seja calculado o dano da arma e se sera possivel realizar o ataque ou não.
         """
-
-        if (datetime.now() - self.ultimo_ataque).total_seconds() < self.tempo_recarga:
-            # verifica se a arma pode atacar a partir do tempo de recarga
+        if not self.pode_atacar():
             raise Cooldown()
-        
+
         dano = (self.__calcular_critico() * self.dano) + dano_jogador
         for inimigo in inimigos:
             inimigo.receber_dano(dano)
@@ -99,10 +106,10 @@ class ArmaCorpoACorpo:
         if randint(0, 100) <= (self.__chance_critico):
             return self.taxa_critico
         return 1
-    
+
     def melhorar(
-            self, dano: int  = 0, alcance: int  = 0, 
-            diminuir_tempo_recarga: float  = 0, aumentar_critico: float = 0, aumentar_chance_critico: int = 0) -> None:
+            self, dano: int = 0, alcance: int = 0,
+            diminuir_tempo_recarga: float = 0, aumentar_critico: float = 0, aumentar_chance_critico: int = 0) -> None:
         '''
             Função que sobe o nivel da arma.
         '''
@@ -114,23 +121,10 @@ class ArmaCorpoACorpo:
 
         self.__aumentar_nivel()
 
-
     def draw(self, screen, direcao_jogador, hitbox_jogador):
-        dx, dy = direcao_jogador
-        if dx < 0:
-            self.__rect_arma.right = hitbox_jogador.left
-            self.__rect_arma.centery = hitbox_jogador.centery
-        elif dy > 0:
-            self.__rect_arma.top = hitbox_jogador.bottom
-            self.__rect_arma.centerx = hitbox_jogador.centerx
-        elif dx > 0:
-            self.__rect_arma.left = hitbox_jogador.right
-            self.__rect_arma.centery = hitbox_jogador.centery
-        else:
-            self.__rect_arma.bottom = hitbox_jogador.top
-            self.__rect_arma.centerx = hitbox_jogador.centerx
-            
-        pygame.draw.rect(screen, (255, 255, 255), self.__rect_arma, width=1)
+        area = self.area_ataque(direcao_jogador, hitbox_jogador)
+        pygame.draw.rect(screen, (255, 255, 255), area, width=1)
+
 
 class Espada(ArmaCorpoACorpo):
     def __init__(self):
@@ -162,6 +156,3 @@ class Machado(ArmaCorpoACorpo):
 
     def melhorar(self):
         return super().melhorar(dano=4, alcance=2, diminuir_tempo_recarga=0.04, aumentar_critico=0.05, aumentar_chance_critico=2)
-
-
-

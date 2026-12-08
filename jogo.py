@@ -16,6 +16,8 @@ def main():
     jogador = Jogador(x=LARGURA_ARENA / 2, y=ALTURA_ARENA / 2)
     jogador.equipar_arma(lanca)
 
+    inimigos = []  # ainda tenho que ligar à lista de inimigos do gerenciador de fases
+    
     rodando = True
     while rodando:
         dt = relogio.tick(60) / 1000
@@ -23,6 +25,8 @@ def main():
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 rodando = False
+            elif evento.type == pygame.KEYDOWN and evento.key == pygame.K_SPACE:
+                jogador.atacar(inimigos)
 
         jogador.mover_pelo_teclado(dt, LARGURA_ARENA, ALTURA_ARENA)
         
