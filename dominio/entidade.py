@@ -20,6 +20,15 @@ class Entidade:
         self._largura = largura
         self._altura = altura
 
+    # Vida (somente leitura; para alterar use receber_dano() e curar())
+    @property
+    def vida(self):
+        return self._vida
+
+    @property
+    def vida_maxima(self):
+        return self._vida_maxima
+
     # Posição e geometria
     @property
     def posicao(self):
@@ -54,8 +63,6 @@ class Entidade:
         self._x += (dx / tamanho) * self._velocidade * dt
         self._y += (dy / tamanho) * self._velocidade * dt
 
-        self.rect.x = self._x
-        self.rect.y = self._y
 
     #limita a entidade dentro da arena 
     def limitar_a_arena(self, largura_arena, altura_arena):
