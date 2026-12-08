@@ -1,8 +1,9 @@
 import pygame
 from dominio.entidade import Entidade
 from exceptions.armas_exceptions import Cooldown
+from dominio.sistema.colisao import ColisaoMixin
 
-class Jogador(Entidade):
+class Jogador(ColisaoMixin, Entidade):
     def __init__(
         self,
         nome="Sobrevivente",
@@ -95,7 +96,7 @@ class Jogador(Entidade):
             return []
 
         area = self._arma_atual.area_ataque(self._direcao, self.rect)
-        atingidos = [i for i in inimigos if area.colliderect(i.hitbox)]
+        atingidos = self.entidades_na_area(area, inimigos)
         self._arma_atual.atacar(atingidos, self._dano_bonus)
         return atingidos
 
