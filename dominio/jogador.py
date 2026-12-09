@@ -188,3 +188,5 @@ class Jogador(ColisaoMixin, Entidade):
         screen.blit(self.imagem_atual, self.rect)
         if self.arma_atual:
             self.arma_atual.draw(screen, self.direcao, self.rect)
+
+        self.desenhar_barra_vida(screen)
