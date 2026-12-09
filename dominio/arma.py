@@ -192,7 +192,7 @@ class ArmaCorpoACorpo(Melhoravel):
 class Espada(ArmaCorpoACorpo):
     def __init__(self):
         """Inicializa uma espada com seus atributos padrão."""
-        super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.65, taxa_critico=1.65, chance_critico=15, image=pygame.image.load('assets/sprites/armas/espada.png').convert_alpha())
+        super().__init__(nome='Espada', dano=18, alcance=55, tempo_recarga=0.50, taxa_critico=1.65, chance_critico=15, image=pygame.image.load('assets/sprites/armas/espada.png').convert_alpha())
 
     def melhorar(self):
         """Aplica a melhoria específica da espada."""
@@ -211,7 +211,7 @@ class Espada(ArmaCorpoACorpo):
 class Martelo(ArmaCorpoACorpo):
     def __init__(self):
         """Inicializa um martelo com seus atributos padrão."""
-        super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.30, taxa_critico=2.0, chance_critico=10, image=pygame.image.load('assets/sprites/armas/martelo.png').convert_alpha())
+        super().__init__(nome='Martelo', dano=32, alcance=42, tempo_recarga=1.00, taxa_critico=2.0, chance_critico=10, image=pygame.image.load('assets/sprites/armas/martelo.png').convert_alpha())
 
     def melhorar(self):
         """Aplica a melhoria específica do martelo."""
@@ -230,7 +230,7 @@ class Martelo(ArmaCorpoACorpo):
 class Lanca(ArmaCorpoACorpo):
     def __init__(self):
         """Inicializa uma lança com seus atributos padrão."""
-        super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.95, taxa_critico=1.6, chance_critico=12, image=pygame.image.load('assets/sprites/armas/lanca.png').convert_alpha())
+        super().__init__(nome='Lanca', dano=22, alcance=95, tempo_recarga=0.75, taxa_critico=1.6, chance_critico=12, image=pygame.image.load('assets/sprites/armas/lanca.png').convert_alpha())
 
 
     def melhorar(self):
@@ -250,7 +250,7 @@ class Lanca(ArmaCorpoACorpo):
 class Machado(ArmaCorpoACorpo):
     def __init__(self):
         """Inicializa um machado com seus atributos padrão."""
-        super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=1.05, taxa_critico=1.8, chance_critico=15, image=pygame.image.load('assets/sprites/armas/machado.png').convert_alpha())
+        super().__init__(nome='Machado', dano=27, alcance=50, tempo_recarga=0.80, taxa_critico=1.8, chance_critico=15, image=pygame.image.load('assets/sprites/armas/machado.png').convert_alpha())
 
     def melhorar(self):
         """Aplica a melhoria específica do machado."""
