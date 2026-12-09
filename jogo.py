@@ -53,10 +53,6 @@ class Jogo:
             "assets/sprites/cenario/arena.png"
         )
 
-        self.menu = MenuInicial(
-            LARGURA_ARENA,
-            ALTURA_ARENA
-        )
 
         self.tela_derrota = TelaDerrota(
             LARGURA_ARENA,
@@ -157,16 +153,6 @@ class Jogo:
                 if escolheu:
                     self.estado = JOGANDO
 
-            elif self.estado == MENU:
-
-                acao = self.menu.tratar_evento(evento)
-
-                if acao == "iniciar":
-                    self.novo_jogo()
-
-                elif acao == "sair":
-                    self.rodando = False
-
             elif self.estado == JOGANDO:
 
                 if (
@@ -215,7 +201,12 @@ class Jogo:
             self._entrar_em_derrota()
             return
 
+        fase_anterior = self.gerenciador_fases.fase_atual
+
         self.gerenciador_fases.atualizar(dt)
+
+        if self.gerenciador_fases.fase_atual > fase_anterior:
+            self.jogador.curar(self.jogador.vida_maxima)
 
         # Verifica se uma nova escolha de arma foi solicitada
         if self.gerenciador_armamento.aguardando_escolha:
@@ -228,12 +219,16 @@ class Jogo:
             self.menu_inicial.desenhar(self.tela)
 
         elif self.estado == ESCOLHA_ARMA:
-
+            
+            self.cenario.desenhar(self.tela)
             self.gerenciador_armamento.desenhar()
 
         else:
 
             self.cenario.desenhar(self.tela)
+            
+            for orbe in self.gerenciador_inimigos.orbes:
+                orbe.desenhar(self.tela)
 
             for inimigo in self.gerenciador_inimigos.inimigos:
                 inimigo.desenhar(self.tela)
@@ -252,7 +247,9 @@ class Jogo:
         texto = (
             f"Fase {self.gerenciador_fases.fase_atual}   "
             f"Vida {int(self.jogador.vida)}/{int(self.jogador.vida_maxima)}   "
-            f"Tempo {formatar_tempo(self.gerenciador_fases.tempo_total_partida)}"
+            f"Tempo {formatar_tempo(self.gerenciador_fases.tempo_total_partida)}  "
+            f"Nivel{self.jogador.nivel}  "
+            f"XP{self.jogador.experiencia}"
         )
 
         self.tela.blit(

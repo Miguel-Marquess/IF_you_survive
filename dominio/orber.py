@@ -76,7 +76,7 @@ class OrberXP:
 
             self._imagem = pygame.transform.scale(
                 self._imagem,
-                (16, 16)
+                (32, 32)
             )
 
         except (FileNotFoundError, pygame.error):
