@@ -35,9 +35,11 @@ class ArmaCorpoACorpo(Melhoravel):
         self.__chance_critico = chance_critico
         self.__nivel = 1
         self.__direcao_arma = (0.0, 0.0)
-        self.__nivel_maximo = 5
+        self.__nivel_maximo = 15 
         self.__image = pygame.transform.scale(image, (int(image.get_width() * 0.05), int(image.get_height() * 0.05)))
         self._equipada = False
+
+
 
     @property
     def nome(self):
