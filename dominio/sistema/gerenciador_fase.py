@@ -5,6 +5,7 @@ from abc import abstractmethod, ABC
 class GerenciadorFases:
 
     def __init__(self, gerenciador_inimigos=None):
+        """Inicializa o gerenciador com a primeira fase da partida."""
 
         self._fase_atual = Fase(1)
         self._tempo_total_partida = 0.0
@@ -15,26 +16,32 @@ class GerenciadorFases:
 
     @property
     def fase_atual(self):
+        """Retorna o número da fase atual."""
         return self._fase_atual.numero
 
     @property
     def duracao_fase(self):
+        """Retorna a duração da fase atual em segundos."""
         return self._fase_atual.duracao
 
     @property
     def tempo_decorrido_fase(self):
+        """Retorna o tempo transcorrido na fase atual."""
         return self._fase_atual.tempo_decorrido
 
     @property
     def tempo_total_partida(self):
+        """Retorna o tempo total transcorrido na partida."""
         return self._tempo_total_partida
 
     @property
     def fase_concluida(self):
+        """Indica se a fase atual foi concluída."""
         return self._fase_atual.concluida
 
     @property
     def ouvintes_fim_fase(self):
+        """Retorna os objetos registrados para avisos de mudança de fase."""
         return tuple(self._ouvintes_fim_fase)
 
     def _carregar_configuracoes_fase(self):
@@ -87,4 +94,5 @@ class Alertante(ABC):
 
     @abstractmethod
     def receber_aviso(self, fase):
+        """Recebe um aviso de transição para uma nova fase."""
         pass
