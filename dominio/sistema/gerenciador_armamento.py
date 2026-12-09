@@ -6,6 +6,7 @@ import pygame
 class EscolhaArma:
 
     def __init__(self, largura_arena, altura_arena, fonte):
+        """Inicializa os dados da interface de escolha de armas."""
         self.__largura_arena = largura_arena
         self.__altura_arena = altura_arena
         self.__armas = {}
@@ -13,10 +14,12 @@ class EscolhaArma:
 
     @property
     def armas(self):
+        """Retorna as armas e os dados visuais dos cartões."""
         return self.__armas
 
     @armas.setter
     def armas(self, value: list[ArmaCorpoACorpo]):
+        """Configura as armas disponíveis e monta seus cartões visuais."""
         entre_cartas = 20
         y = self.__altura_arena // 2
         posicao_card = 90
@@ -43,6 +46,7 @@ class EscolhaArma:
             self._implementar_atributos_armas(arma=arma)
 
     def _implementar_atributos_armas(self, arma):
+        """Atualiza os textos dos atributos e melhorias de uma arma."""
 
         # Informações atuais da arma
         self.__armas[arma.nome]['metadados'] = {}
@@ -81,6 +85,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
         fonte,
         jogador
     ):
+        """Inicializa o gerenciador de escolha de armas do jogador."""
 
         super().__init__(
             largura_arena,
@@ -94,6 +99,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
 
     @property
     def aguardando_escolha(self):
+        """Indica se a interface está aguardando uma escolha do jogador."""
         return self._aguardando_escolha
 
     def __desenhar_nome_e_nivel(
@@ -103,6 +109,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
         hitbox_imagem,
         hitbox_card
     ):
+        """Desenha o nome e o nível da arma no cartão correspondente."""
 
         nome_arma = self._fonte.render(
             objeto.nome,
@@ -133,6 +140,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
         self.__screen.blit(nivel_arma, rect_nivel)
 
     def __identificar_colisao_mouse(self, hitbox_card, dados):
+        """Exibe os dados da arma quando o mouse está sobre seu cartão."""
 
         pos_mouse = pygame.mouse.get_pos()
 
@@ -140,6 +148,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
             self.__desenhar_dados_arma(dados)
 
     def __desenhar_dados_arma(self, dados):
+        """Desenha os atributos e as melhorias disponíveis da arma."""
 
         padding = 20
         espaco = 5
@@ -235,6 +244,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
                 y_melhora += texto_melhora.get_height() + espaco
 
     def __desenhar_armas(self):
+        """Desenha todos os cartões da interface de armas."""
 
         for nome_arma, dados in self.armas.items():
 

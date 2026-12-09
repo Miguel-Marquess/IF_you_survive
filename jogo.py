@@ -25,6 +25,7 @@ DERROTA = "derrota"
 class Jogo:
 
     def __init__(self):
+        """Inicializa a janela, telas, recursos e estado inicial do jogo."""
         pygame.init()
 
         self.tela = pygame.display.set_mode(
@@ -126,6 +127,7 @@ class Jogo:
         self.estado = DERROTA
 
     def processar_eventos(self):
+        """Processa eventos de janela, menu, combate e tela de derrota."""
 
         for evento in pygame.event.get():
 
@@ -213,6 +215,7 @@ class Jogo:
             self.estado = ESCOLHA_ARMA
 
     def desenhar(self):
+        """Desenha a tela correspondente ao estado atual da partida."""
 
         if self.estado == MENU:
 
@@ -243,6 +246,7 @@ class Jogo:
         pygame.display.flip()
 
     def _desenhar_hud(self):
+        """Desenha na tela as informações atuais da partida."""
 
         texto = (
             f"Fase {self.gerenciador_fases.fase_atual}   "
@@ -258,6 +262,7 @@ class Jogo:
         )
 
     def executar(self):
+        """Executa o loop principal do jogo até seu encerramento."""
 
         while self.rodando:
 
@@ -278,6 +283,7 @@ class Jogo:
 
 
 def main():
+    """Cria uma instância do jogo e inicia sua execução."""
     Jogo().executar()
 
 

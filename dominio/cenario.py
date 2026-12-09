@@ -16,26 +16,32 @@ class Cenario:
 
     @property
     def nome(self):
+        """Retorna o nome do cenário."""
         return self._nome
 
     @property
     def largura(self):
+        """Retorna a largura do cenário."""
         return self._largura
 
     @property
     def altura(self):
+        """Retorna a altura do cenário."""
         return self._altura
 
     @property
     def caminho_imagem(self):
+        """Retorna o caminho da imagem do cenário."""
         return self._caminho_imagem
 
     @property
     def cor_fundo(self):
+        """Retorna a cor de fundo usada como fallback."""
         return self._cor_fundo
 
     @property
     def imagem(self):
+        """Retorna a imagem carregada do cenário."""
         return self._imagem
     
     def carregar_imagem(self):

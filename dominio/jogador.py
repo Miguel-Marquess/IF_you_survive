@@ -22,6 +22,7 @@ class Jogador(ColisaoMixin, Entidade):
         invulneravel=False,
         direcao=(1.0, 0.0),
     ):
+        """Inicializa o jogador com atributos de progressão, combate e movimento."""
         if nivel < 1:
             raise ValueError("O nível deve ser maior ou igual a 1.")
         if experiencia < 0:
@@ -51,42 +52,52 @@ class Jogador(ColisaoMixin, Entidade):
 
     @property
     def nivel(self):
+        """Retorna o nível atual do jogador."""
         return self._nivel
 
     @property
     def experiencia(self):
+        """Retorna a experiência acumulada pelo jogador."""
         return self._experiencia
 
     @property
     def experiencia_necessaria(self):
+        """Retorna a experiência necessária para subir de nível."""
         return self._experiencia_necessaria
 
     @property
     def recorde(self):
+        """Retorna a maior fase registrada pelo jogador."""
         return self._recorde
 
     @property
     def arma_atual(self):
+        """Retorna a arma atualmente equipada."""
         return self._arma_atual
 
     @arma_atual.setter
     def arma_atual(self, value):
+        """Atualiza diretamente a arma equipada pelo jogador."""
         self._arma_atual = value
 
     @property
     def dano_bonus(self):
+        """Retorna o bônus de dano do jogador."""
         return self._dano_bonus
 
     @property
     def invulneravel(self):
+        """Indica se o jogador está temporariamente invulnerável."""
         return self._invulneravel
 
     @property
     def direcao(self):
+        """Retorna a direção atual do jogador."""
         return self._direcao
 
     @direcao.setter
     def direcao(self, valor):
+        """Atualiza a direção do jogador convertendo seus componentes para float."""
         self._direcao = (float(valor[0]), float(valor[1]))
 
     def equipar_arma(self, arma):
@@ -99,6 +110,7 @@ class Jogador(ColisaoMixin, Entidade):
         self._arma_atual._equipada = True
 
     def desequipar(self):
+        """Marca a arma atual como não equipada."""
         self.arma_atual._equipada = False
 
     def atacar(self, inimigos=()):
@@ -115,6 +127,7 @@ class Jogador(ColisaoMixin, Entidade):
         return atingidos
 
     def ganhar_experiencia(self, valor):
+        """Adiciona experiência ao jogador e verifica subidas de nível."""
 
         if valor < 0:
             raise ValueError("A experiência não pode ser negativa.")
@@ -185,6 +198,7 @@ class Jogador(ColisaoMixin, Entidade):
         self.rect.topleft = (self._x, self._y)
             
     def draw(self, screen):
+        """Desenha o jogador, sua arma e sua barra de vida."""
         screen.blit(self.imagem_atual, self.rect)
         if self.arma_atual:
             self.arma_atual.draw(screen, self.direcao, self.rect)

@@ -3,6 +3,7 @@ import pygame
 
 class Entidade:
     def __init__(self, nome, vida_maxima, velocidade, x=0.0, y=0.0, largura=32, altura=32):
+        """Inicializa uma entidade com vida, movimento e dimensões."""
         if vida_maxima <= 0:
             raise ValueError("A vida_maxima deve ser maior que zero.")
         if velocidade < 0:
@@ -23,23 +24,28 @@ class Entidade:
     # Vida (somente leitura; para alterar use receber_dano() e curar())
     @property
     def vida(self):
+        """Retorna a quantidade atual de vida da entidade."""
         return self._vida
 
     @property
     def vida_maxima(self):
+        """Retorna a quantidade máxima de vida da entidade."""
         return self._vida_maxima
 
     # Posição e geometria
     @property
     def posicao(self):
+        """Retorna a posição atual da entidade."""
         return (self._x, self._y)
 
     @posicao.setter
     def posicao(self, valor):
+        """Atualiza a posição da entidade."""
         self._x, self._y = float(valor[0]), float(valor[1])
 
     @property
     def centro(self):
+        """Retorna o ponto central da entidade."""
         return (
             self._x + self._largura / 2,
             self._y + self._altura / 2
@@ -94,9 +100,11 @@ class Entidade:
         return cura_aplicada
 
     def esta_vivo(self):
+        """Indica se a entidade ainda possui vida."""
         return self._vida > 0
 
     def __repr__(self):
+        """Retorna uma representação textual resumida da entidade."""
         return (
             f"{type(self).__name__}(nome={self._nome!r}, "
             f"vida={self._vida}/{self._vida_maxima}, "
@@ -104,6 +112,7 @@ class Entidade:
         )
 
     def desenhar_barra_vida(self, tela):
+        """Desenha na tela a barra de vida da entidade."""
 
         tamanho_maximo_barra = 50
     

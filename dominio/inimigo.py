@@ -123,6 +123,7 @@ class Inimigo(Entidade):
         return self._experiencia_fornecida
     
     def aumentar_status(self):
+        """Aumenta os atributos do inimigo para escalar a dificuldade."""
         self._vida_maxima += 1.5
         self._vida += 1.5
         self._dano += 0.5
@@ -134,6 +135,7 @@ class Esqueleto(Inimigo):
     """Inimigo mais rápido, porém com pouca vida."""
 
     def __init__(self, x=0.0, y=0.0):
+        """Inicializa um esqueleto com seus atributos e sprite padrão."""
         super().__init__(
             nome="Esqueleto",
             vida_maxima=30,
@@ -154,6 +156,7 @@ class Zumbi(Inimigo):
     """Inimigo mais lento e resistente."""
 
     def __init__(self, x=0.0, y=0.0):
+        """Inicializa um zumbi com seus atributos e sprite padrão."""
         super().__init__(
             nome="Zumbi",
             vida_maxima=100,
@@ -174,6 +177,7 @@ class Vampiro(Inimigo):
     """Inimigo mais rápido e com dano elevado."""
 
     def __init__(self, x=0.0, y=0.0):
+        """Inicializa um vampiro com seus atributos e sprite padrão."""
         super().__init__(
             nome="Vampiro",
             vida_maxima=60,
