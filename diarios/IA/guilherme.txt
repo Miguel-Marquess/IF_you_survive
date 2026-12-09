@@ -52,3 +52,10 @@ Opcionalmente, o else roda apenas se tudo der certo no try, e o finally executa 
  sendo ideal para fechar arquivos ou conexões.
   Além de capturar falhas, você pode forçar erros propositalmente usando raise quando uma regra do seu código for violada,
    ou criar seus próprios tipos de erro herdando da classe Exception."
+
+
+Data e hora:08:53
+Ferramenta e modelo: CHatGPT(gpt 6.2)
+Prompt (literal): "Revise o repositório e veja se tem algum método sem docsstring "
+Resposta (resumo): "Não encontrei nenhum método ou função sem docstring nos arquivos 
+Python que consegui analisar."
