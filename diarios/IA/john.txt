@@ -1,40 +1,117 @@
-27/11/2026 - 17h40
-Nos reunimos em grupo em uma primeira call no meet e definimos o esboço do projeto, traçamos a 
-ideia de um jogo em estilo de arena survival, com a dinâmica do jogador ao entrar em um cenário, ser atacado
-por uma orda de mobs que variam de acordo com o quão avançado ele está no jogo. O usuário deve derrotar essa 
-orda e a medida que consegue, também evolui suas armas e atributos. 
-No que foi usado IA até agora ? - A primeiro momento usamos ia somente para entendermos quais os primeiros passos
-a serem dados e para verificação da ortografia dos documentos solicitados pela orientação do trabalho. Pretendemos
-usar ia para entendermos mais sobre assuntos do pygames que ainda não dominamos, mas a principio quisemos dar os primeiros
-passos com o minímo de auxilio possivel da ia
+Data e hora: 27/11/2026 – 17h40
 
-01/12/2026 - 19h20
-Hoje eu realizei a task de implementar atributos de vida e movimento em entidade.py. O único auxilio de i.a que tive nessa task foi
-para entender melhor o conceito de ValueError, o qual eu não conhecia muito bem, e também para entender melhor como testar cada funcionlidade nova
-implementada. Em nenhum caso fiz copia e cola do código, estive pedindo a I.A somente que me guie e oriente o passo a passo mas mantendo o exercicio
-de pensar por mim mesmo.
+Ferramenta e modelo: ChatGPT, conversa sobre planejamento inicial do projeto.
 
-03/12/2026 – 14h30
-Consultei exemplos de movimentação de personagens utilizando Python e Pygame. Minha principal dúvida estava relacionada à movimentação baseada no tempo,
-pois queria compreender como evitar diferenças na velocidade do personagem dependendo do desempenho do computador. Pesquisei sobre o uso de `Clock.tick()`
-e da variável delta time (`dt`) para controlar melhor os movimentos.
+Prompt: "Estamos começando um projeto de desenvolvimento de jogos utilizando Python e Pygame. Queremos criar um jogo no estilo arena survival, em que o jogador enfrenta hordas de inimigos e evolui seus atributos e armas. Quais seriam os primeiros passos para organizar e começar esse projeto? Não queremos que você desenvolva o código, apenas nos oriente."
 
-04/12/2026 – 16h00
-Utilizei a IA para esclarecer dúvidas sobre organização e relacionamento entre classes em Python. Procurei entender melhor como separar as responsabilidades
-de cada classe, evitando concentrar muitas funcionalidades em um único arquivo. Também consultei conceitos de orientação a objetos, principalmente encapsulamento,
-métodos e comunicação entre objetos.
+Resposta: A IA orientou sobre como iniciar a organização do projeto, sugerindo compreender a estrutura básica de um jogo, a divisão de responsabilidades e os primeiros elementos necessários para o desenvolvimento.
 
-05/12/2026 – 14h15
-Pesquisei sobre o sistema de eventos do Pygame, especialmente os eventos de teclado e mouse. Busquei compreender como identificar quando uma tecla é pressionada
-e como utilizar essas informações para executar ações dentro do jogo. Também consultei exemplos de criação de botões interativos, incluindo identificação de cliques
-e mudanças visuais quando o cursor passa sobre um botão.
+O que entendi: Compreendi melhor por onde começar o desenvolvimento e quais aspectos deveriam ser planejados antes de iniciar a implementação. Também percebi a importância de organizar o projeto desde o início.
 
-06/12/2026 – 15h20
-Consultei conceitos sobre máquinas de estados e sua aplicação no desenvolvimento de jogos. Tive dúvidas sobre como controlar diferentes situações, como menu inicial,
-partida em andamento e tela de derrota. Pesquisei maneiras de organizar essas transições para evitar que os comandos e as atualizações da partida continuassem sendo 
-executados quando o jogo estivesse em outro estado.
+O que mudei: Definimos em grupo a proposta de um jogo no estilo arena survival, no qual o jogador enfrenta hordas de inimigos que variam conforme seu avanço na partida. Ao derrotá-los, poderá evoluir suas armas e atributos.
 
-08/12/2026 – 14h00
-Pesquisei sobre a implementação de telas de derrota utilizando Pygame. Consultei exemplos de sobreposição de elementos na tela, utilização de fontes personalizadas,
-exibição de informações como tempo de sobrevivência e fase alcançada, além da criação de botões para reiniciar ou sair da partida. Também procurei compreender como interromper
-temporariamente a atualização dos elementos do jogo durante a tela de derrota e como estruturar o reinício de uma partida sem precisar fechar a aplicação.
+Como verifiquei: Por meio das discussões realizadas pelo grupo durante a primeira reunião no Google Meet e da definição do esboço do projeto.
+
+O que descartei: Evitamos utilizar a IA para desenvolver diretamente as funcionalidades do jogo nesse primeiro momento. Nossa intenção foi dar os primeiros passos com o mínimo de auxílio possível.
+
+
+Data e hora: 01/12/2026 – 19h20
+
+Ferramenta e modelo: ChatGPT, consulta sobre Python e Pygame e tratamento de erros.
+
+Prompt: "Estou implementando atributos de vida e movimentação em uma classe Entidade utilizando Python. Poderia me explicar melhor o que é ValueError, em quais situações ele deve ser utilizado e como posso testar as funcionalidades que estou implementando? Não quero o código pronto, apenas entender os conceitos."
+
+Resposta: A IA explicou o conceito de ValueError, em quais situações esse tipo de exceção pode ocorrer e como realizar testes para verificar o comportamento das funcionalidades.
+
+O que entendi: Aprendi melhor quando utilizar ValueError e compreendi a importância de testar cada funcionalidade implementada, verificando tanto os comportamentos esperados quanto possíveis situações de erro.
+
+O que mudei: Implementei atributos de vida e movimentação na classe Entidade, localizada em entidade.py.
+
+Como verifiquei: Realizei testes para observar o funcionamento das novas funcionalidades e verificar se os atributos estavam se comportando conforme esperado.
+
+O que descartei: Não utilizei código pronto fornecido pela IA. Preferi receber orientações passo a passo, mantendo a responsabilidade de pensar e escrever a implementação por conta própria.
+
+
+Data e hora: 03/12/2026 – 14h30
+
+Ferramenta e modelo: ChatGPT, consulta sobre movimentação utilizando Python e Pygame.
+
+Prompt: "Estou desenvolvendo a movimentação de um personagem utilizando Pygame e gostaria que a velocidade dele fosse independente do FPS do computador. Poderia me explicar como funciona o Clock.tick() e como utilizar o delta time (dt) para controlar a movimentação? Gostaria de entender a lógica antes de implementar."
+
+Resposta: A IA apresentou explicações e exemplos sobre o controle de tempo no Pygame, mostrando como utilizar o delta time para calcular a movimentação dos personagens independentemente da taxa de quadros por segundo.
+
+O que entendi: Compreendi que utilizar o delta time permite controlar melhor a velocidade dos personagens, evitando que a movimentação dependa diretamente do desempenho do computador.
+
+O que mudei: A consulta serviu como orientação para compreender e aprimorar a lógica de movimentação dos personagens.
+
+Como verifiquei: Analisei o funcionamento da movimentação durante a execução do jogo, observando a relação entre o tempo e o deslocamento dos personagens.
+
+O que descartei: Evitei uma movimentação baseada apenas em valores fixos por quadro, pois ela poderia apresentar velocidades diferentes dependendo do desempenho da máquina.
+
+
+Data e hora: 04/12/2026 – 16h00 
+
+Ferramenta e modelo: ChatGPT, consulta sobre orientação a objetos em Python.
+
+Prompt: "No desenvolvimento do nosso jogo em Python utilizando orientação a objetos e estou com algumas dúvidas sobre como organizar as classes. Como posso separar melhor as responsabilidades de cada classe e fazer com que elas se comuniquem sem concentrar muitas funcionalidades em um único arquivo?"
+
+Resposta: A IA explicou conceitos de orientação a objetos e apresentou orientações sobre como separar as responsabilidades das classes, evitando concentrar muitas funcionalidades em um único arquivo.
+
+O que entendi: Compreendi melhor a importância de distribuir as responsabilidades entre as classes e manter uma organização que facilite a manutenção e a evolução do projeto.
+
+O que mudei: Utilizei os conhecimentos adquiridos para orientar a organização das classes e a estrutura do projeto.
+
+Como verifiquei: Analisei a organização dos arquivos e o relacionamento entre as classes durante o desenvolvimento.
+
+O que descartei: Evitei concentrar diferentes responsabilidades em uma única classe, pois isso poderia dificultar a manutenção e a compreensão do código.
+
+
+Data e hora: 05/12/2026 – 14h15
+
+Ferramenta e modelo: ChatGPT, consulta sobre sistema de eventos do Pygame.
+
+Prompt: "Como funciona o sistema de eventos do Pygame? Gostaria de entender como identificar quando uma tecla é pressionada e como detectar cliques do mouse para criar botões interativos. Também tenho dúvidas sobre como alterar a aparência de um botão quando o cursor passa por cima dele. Pode explicar com exemplos simples?"
+
+Resposta: A IA apresentou explicações sobre o sistema de eventos do Pygame, incluindo a utilização de eventos de teclado e mouse, identificação de cliques e alterações visuais em botões quando o cursor passa sobre eles.
+
+O que entendi: Aprendi melhor como o Pygame identifica as interações do jogador e como essas informações podem ser utilizadas para executar ações dentro do jogo.
+
+O que mudei: Utilizei os conhecimentos adquiridos como orientação para o desenvolvimento das interações e dos elementos de interface do projeto.
+
+Como verifiquei: Observei o comportamento dos eventos durante a execução do jogo, verificando as respostas às interações realizadas pelo usuário.
+
+O que descartei: Evitei implementar interações sem compreender o funcionamento do sistema de eventos, buscando entender primeiro como o Pygame processa essas ações.
+
+
+Data e hora: 06/12/2026 – 15h20
+
+Ferramenta e modelo: ChatGPT, consulta sobre máquinas de estados em jogos.
+
+Prompt: "Estou desenvolvendo um jogo que possui menu inicial, partida em andamento e tela de derrota. Como posso utilizar máquinas de estados para organizar essas diferentes situações? Quero entender como controlar quais atualizações e comandos devem ser executados em cada estado, evitando que funcionalidades da partida continuem rodando no menu ou na tela de derrota."
+
+Resposta: A IA explicou o conceito de máquinas de estados e apresentou formas de organizar as transições entre diferentes situações do jogo, evitando que atualizações e comandos de uma determinada tela continuassem sendo executados em outra.
+
+O que entendi: Compreendi que as máquinas de estados permitem organizar melhor o fluxo do jogo, determinando quais funcionalidades devem ser executadas em cada situação.
+
+O que mudei: Utilizei esse conhecimento como orientação para estruturar o controle das diferentes telas e situações do jogo.
+
+Como verifiquei: Observei as transições entre os estados durante a execução, verificando se cada situação apresentava os comportamentos esperados.
+
+O que descartei: Evitei manter todas as funcionalidades sendo executadas independentemente da tela atual, pois isso poderia gerar conflitos entre o menu, a partida e a tela de derrota.
+
+
+Data e hora: 08/12/2026 – 14h00
+
+Ferramenta e modelo: ChatGPT, consulta sobre implementação de tela de derrota utilizando Pygame.
+
+Prompt: "Estou implementando uma tela de derrota no meu jogo utilizando Pygame. Gostaria de entender como organizar os elementos dessa tela, mostrando o tempo de sobrevivência e a fase alcançada, além de criar botões para reiniciar ou sair. Como posso interromper as atualizações da partida enquanto essa tela estiver sendo exibida e permitir que uma nova partida comece sem fechar a aplicação?"
+
+Resposta: A IA apresentou orientações sobre a sobreposição de elementos na tela, utilização de fontes personalizadas, exibição do tempo de sobrevivência e da fase alcançada, além da criação de botões interativos. Também explicou como interromper as atualizações da partida durante a tela de derrota e estruturar o reinício sem fechar a aplicação.
+
+O que entendi: Compreendi melhor como organizar uma tela de derrota e como controlar o fluxo da aplicação para permitir que o jogador reinicie uma partida sem precisar executar o jogo novamente.
+
+O que mudei: Trabalhei na implementação e organização dos elementos relacionados à tela de derrota e ao fluxo de reinício da partida.
+
+Como verifiquei: Executei o jogo para observar o comportamento da tela de derrota e verificar as transições e funcionalidades relacionadas ao encerramento e reinício da partida.
+
+O que descartei: Evitei utilizar uma abordagem que exigisse fechar e abrir novamente a aplicação para iniciar outra partida, pois o objetivo era permitir o reinício diretamente pela interface do jogo.
