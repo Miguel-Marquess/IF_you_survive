@@ -201,7 +201,12 @@ class Jogo:
             self._entrar_em_derrota()
             return
 
+        fase_anterior = self.gerenciador_fases.fase_atual
+
         self.gerenciador_fases.atualizar(dt)
+
+        if self.gerenciador_fases.fase_atual > fase_anterior:
+            self.jogador.curar(self.jogador.vida_maxima)
 
         # Verifica se uma nova escolha de arma foi solicitada
         if self.gerenciador_armamento.aguardando_escolha:
@@ -214,7 +219,8 @@ class Jogo:
             self.menu_inicial.desenhar(self.tela)
 
         elif self.estado == ESCOLHA_ARMA:
-
+            
+            self.cenario.desenhar(self.tela)
             self.gerenciador_armamento.desenhar()
 
         else:

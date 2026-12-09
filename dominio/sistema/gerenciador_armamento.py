@@ -319,6 +319,5 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
         if not self._aguardando_escolha:
             return
 
-        self.__screen.fill((0, 0, 0))
 
         self.__desenhar_armas()
