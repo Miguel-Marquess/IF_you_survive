@@ -103,3 +103,19 @@ class Entidade:
             f"posicao=({self._x:.1f}, {self._y:.1f}))"
         )
 
+    def desenhar_barra_vida(self, tela):
+
+        tamanho_maximo_barra = 50
+    
+        # desenha a barra completa
+        hitbox_barra = pygame.rect.Rect(0, 0, tamanho_maximo_barra, 5)
+        hitbox_barra.midbottom = (self.hitbox.centerx, self.hitbox.top - 2)
+        pygame.draw.rect(tela, (255, 255, 255), hitbox_barra, border_radius=15)
+
+        # tamanho uniforme de barra
+        tamanho_atual = int(tamanho_maximo_barra * (self.vida / self.vida_maxima))
+
+        # desenha a que representa a vida atual
+        hitbox_vida = pygame.rect.Rect(0, 0, tamanho_atual, 5)
+        hitbox_vida.topleft = (hitbox_barra.x, hitbox_barra.y)
+        pygame.draw.rect(tela, (255, 0, 0), hitbox_vida, border_radius=15)

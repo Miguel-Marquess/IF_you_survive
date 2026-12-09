@@ -93,14 +93,15 @@ class Inimigo(Entidade):
 
         except (FileNotFoundError, pygame.error):
             self._imagem = None
-            
+
+    
+
     def desenhar(self, tela):
         """Desenha o inimigo na tela."""
 
-        if self._imagem is not None:
-            tela.blit(self._imagem, self.hitbox.topleft)
-        else:
-            pygame.draw.rect(tela, (200, 40, 40), self.hitbox)
+        tela.blit(self._imagem, self.hitbox.topleft)
+        self.desenhar_barra_vida(tela)
+
 
     def atacar(self, jogador):
         """Aplica dano ao jogador quando estiver dentro do alcance e recarregado."""
