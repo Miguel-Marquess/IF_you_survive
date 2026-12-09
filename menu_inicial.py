@@ -11,6 +11,7 @@ class Botao:
         altura: int,
         fonte: pygame.font.Font,
     ):
+        """Inicializa um botão com texto, posição, tamanho e fonte."""
         self.texto = texto
         self.rect = pygame.Rect(0, 0, largura, altura)
         self.rect.center = centro
@@ -23,9 +24,11 @@ class Botao:
         self.cor_texto = (238, 228, 208)
 
     def esta_com_mouse_em_cima(self, pos_mouse: tuple[int, int]) -> bool:
+        """Indica se o cursor está sobre a área do botão."""
         return self.rect.collidepoint(pos_mouse)
 
     def foi_clicado(self, evento: pygame.event.Event) -> bool:
+        """Indica se o evento representa um clique esquerdo no botão."""
         return (
             evento.type == pygame.MOUSEBUTTONDOWN
             and evento.button == 1
@@ -33,6 +36,7 @@ class Botao:
         )
 
     def desenhar(self, tela: pygame.Surface, pos_mouse: tuple[int, int]) -> None:
+        """Desenha o botão com seu estado normal ou de destaque."""
         hover = self.esta_com_mouse_em_cima(pos_mouse)
 
         superficie = pygame.Surface(self.rect.size, pygame.SRCALPHA)
@@ -50,6 +54,7 @@ class Botao:
 class MenuInicial:
     
     def __init__(self, largura: int, altura: int):
+        """Inicializa o menu, seus recursos visuais e seus botões."""
         self.largura = largura
         self.altura = altura
 
@@ -77,12 +82,14 @@ class MenuInicial:
             fonte=self.fonte_botao,)
         
     def _carregar_fundo(self, caminho: Path) -> pygame.Surface | None:
+        """Carrega e redimensiona a imagem de fundo do menu."""
         if not caminho.exists():
             return None
         imagem = pygame.image.load(str(caminho)).convert()
         return pygame.transform.smoothscale(imagem, (self.largura, self.altura))
 
     def _carregar_fonte(self, caminho: Path, tamanho: int) -> pygame.font.Font:
+        """Carrega a fonte do arquivo ou retorna uma fonte alternativa."""
         if caminho.exists():
             return pygame.font.Font(str(caminho), tamanho)
         return pygame.font.SysFont("georgia", tamanho, bold=True)
@@ -103,6 +110,7 @@ class MenuInicial:
         return None
 
     def desenhar(self, tela: pygame.Surface) -> None:
+        """Desenha o fundo, o título e os botões do menu inicial."""
     
         if self.fundo is not None:
             tela.blit(self.fundo, (0, 0))

@@ -12,6 +12,7 @@ class Botao:
     """Botão simples com texto, mesmo visual do menu inicial."""
 
     def __init__(self, texto, centro, largura, altura, fonte):
+        """Inicializa um botão da tela de derrota."""
         self.texto = texto
         self.rect = pygame.Rect(0, 0, largura, altura)
         self.rect.center = centro
@@ -24,6 +25,7 @@ class Botao:
         self.cor_texto = (238, 228, 208)
 
     def foi_clicado(self, evento):
+        """Indica se o evento representa um clique no botão."""
         return (
             evento.type == pygame.MOUSEBUTTONDOWN
             and evento.button == 1
@@ -31,6 +33,7 @@ class Botao:
         )
 
     def desenhar(self, tela, pos_mouse):
+        """Desenha o botão com destaque quando o cursor está sobre ele."""
         hover = self.rect.collidepoint(pos_mouse)
 
         superficie = pygame.Surface(self.rect.size, pygame.SRCALPHA)
@@ -54,6 +57,7 @@ class TelaDerrota:
     SAIR = "sair"
 
     def __init__(self, largura, altura):
+        """Inicializa a tela de derrota e seus controles visuais."""
         self.largura = largura
         self.altura = altura
 
@@ -80,6 +84,7 @@ class TelaDerrota:
 
     @staticmethod
     def _carregar_fonte(caminho, tamanho):
+        """Carrega uma fonte do caminho ou usa uma fonte padrão."""
         if caminho.exists():
             return pygame.font.Font(str(caminho), tamanho)
         return pygame.font.SysFont("georgia", tamanho, bold=True)
@@ -108,6 +113,7 @@ class TelaDerrota:
         return None
 
     def desenhar(self, tela):
+        """Desenha o resultado da partida e as opções disponíveis."""
         tela.blit(self._veu, (0, 0))
 
         centro_x = self.largura // 2
@@ -129,5 +135,6 @@ class TelaDerrota:
 
     @staticmethod
     def _escrever(tela, texto, fonte, cor, centro):
+        """Renderiza um texto centralizado na tela."""
         imagem = fonte.render(texto, True, cor)
         tela.blit(imagem, imagem.get_rect(center=centro))
