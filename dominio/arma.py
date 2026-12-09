@@ -95,7 +95,7 @@ class ArmaCorpoACorpo(Melhoravel):
             area.right = hitbox_jogador.left
             area.centery = hitbox_jogador.centery
         elif dy > 0:
-            area = pygame.Rect(0, 0, hitbox_jogador.width, self.alcance)
+            area = pygame.Rect(0, 0, self.alcance, hitbox_jogador.height)
             area.top = hitbox_jogador.bottom
             area.centerx = hitbox_jogador.centerx
         elif dx > 0:
@@ -103,7 +103,7 @@ class ArmaCorpoACorpo(Melhoravel):
             area.left = hitbox_jogador.right
             area.centery = hitbox_jogador.centery
         else:
-            area = pygame.Rect(0, 0, hitbox_jogador.width, self.alcance)
+            area = pygame.Rect(0, 0, self.alcance, hitbox_jogador.height)
             area.bottom = hitbox_jogador.top
             area.centerx = hitbox_jogador.centerx
         return area
