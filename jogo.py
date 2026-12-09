@@ -53,10 +53,6 @@ class Jogo:
             "assets/sprites/cenario/arena.png"
         )
 
-        self.menu = MenuInicial(
-            LARGURA_ARENA,
-            ALTURA_ARENA
-        )
 
         self.tela_derrota = TelaDerrota(
             LARGURA_ARENA,
@@ -157,16 +153,6 @@ class Jogo:
                 if escolheu:
                     self.estado = JOGANDO
 
-            elif self.estado == MENU:
-
-                acao = self.menu.tratar_evento(evento)
-
-                if acao == "iniciar":
-                    self.novo_jogo()
-
-                elif acao == "sair":
-                    self.rodando = False
-
             elif self.estado == JOGANDO:
 
                 if (
@@ -234,6 +220,9 @@ class Jogo:
         else:
 
             self.cenario.desenhar(self.tela)
+            
+            for orbe in self.gerenciador_inimigos.orbes:
+                orbe.desenhar(self.tela)
 
             for inimigo in self.gerenciador_inimigos.inimigos:
                 inimigo.desenhar(self.tela)
@@ -252,7 +241,9 @@ class Jogo:
         texto = (
             f"Fase {self.gerenciador_fases.fase_atual}   "
             f"Vida {int(self.jogador.vida)}/{int(self.jogador.vida_maxima)}   "
-            f"Tempo {formatar_tempo(self.gerenciador_fases.tempo_total_partida)}"
+            f"Tempo {formatar_tempo(self.gerenciador_fases.tempo_total_partida)}  "
+            f"Nivel{self.jogador.nivel}  "
+            f"XP{self.jogador.experiencia}"
         )
 
         self.tela.blit(
