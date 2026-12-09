@@ -290,7 +290,6 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
 
     def tratar_evento(self, evento):
         """Processa a escolha da arma pelo jogador."""
-
         if not self._aguardando_escolha:
             return False
 
@@ -325,9 +324,7 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
 
     def desenhar(self):
         """Desenha a interface de seleção de armas."""
-
         if not self._aguardando_escolha:
             return
-
 
         self.__desenhar_armas()
