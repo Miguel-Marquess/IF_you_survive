@@ -1,4 +1,5 @@
 from dominio.inimigo import Esqueleto, Zumbi, Vampiro
+from dominio.orber import OrberXP
 import random
 
 
@@ -10,11 +11,17 @@ class GerenciadorInimigo:
         self._altura_arena = altura
 
         self._inimigos = []
+        self._orbes = []
         self._inimigos_permitidos = [Esqueleto]
         self._fase_atual = 1
         self._intervalo_spawn = 3.0
         self._tempo_spawn = 0.0
         self._limite_inimigos = 10
+        
+    @property
+    def orbes(self):
+        """retorna uma lista de objetosm orbers"""
+        return tuple(self._orbes)
 
     @property
     def inimigos(self):
@@ -115,7 +122,11 @@ class GerenciadorInimigo:
         for inimigo in self._inimigos:
             if inimigo.esta_vivo():
                 inimigos_vivos.append(inimigo)
-
+            else:
+                x, y = inimigo.centro
+                orbe = OrberXP(inimigo.experiencia_fornecida, x, y)
+                self._orbes.append(orbe)
+                
         self._inimigos = inimigos_vivos
 
     def atualizar(self, jogador, dt):
@@ -132,3 +143,19 @@ class GerenciadorInimigo:
         for inimigo in self._inimigos:
             inimigo.perseguir_jogador(jogador, dt)
             inimigo.atacar(jogador)
+        if jogador.esta_vivo():
+            self.atualizar_orbes(jogador)
+            
+    def atualizar_orbes(self, jogador):
+        """Atualiza a coleta dos orbes de experiência."""
+
+        orbes_disponiveis = []
+
+        for orbe in self._orbes:
+
+            orbe.coletar(jogador)
+
+            if not orbe.coletado:
+                orbes_disponiveis.append(orbe)
+
+        self._orbes = orbes_disponiveis

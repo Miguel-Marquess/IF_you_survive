@@ -22,6 +22,12 @@ class Jogador(ColisaoMixin, Entidade):
         invulneravel=False,
         direcao=(1.0, 0.0),
     ):
+        if nivel < 1:
+            raise ValueError("O nível deve ser maior ou igual a 1.")
+        if experiencia < 0:
+            raise ValueError("A experiência não pode ser negativa.")
+        if experiencia_necessaria <= 0:
+            raise ValueError("A experiência necessária deve ser maior que zero.")
         if recorde < 0:
             raise ValueError("O recorde não pode ser negativo.")
 
@@ -109,12 +115,16 @@ class Jogador(ColisaoMixin, Entidade):
         return atingidos
 
     def ganhar_experiencia(self, valor):
-        """Adiciona XP e sobe de nível quando atingir o necessário."""
+
         if valor < 0:
             raise ValueError("A experiência não pode ser negativa.")
-        
+
         self._experiencia += valor
-        if self._experiencia >= self._experiencia_necessaria:
+
+        while self._experiencia >= self._experiencia_necessaria:
+
+            self._experiencia -= self._experiencia_necessaria
+
             self.subir_nivel()
 
     def subir_nivel(self):
