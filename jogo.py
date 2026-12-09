@@ -6,8 +6,8 @@ from dominio.arma import Espada, Lanca, Machado, Martelo
 from dominio.sistema.gerenciador_fase import GerenciadorFases
 from dominio.sistema.gerenciador_inimigo import GerenciadorInimigo
 from dominio.sistema.gerenciador_armamento import GerenciadorArmamento
-from Interface.tela_derrota import TelaDerrota, formatar_tempo
-from Interface.menu_inicial import MenuInicial
+from interface.tela_derrota import TelaDerrota, formatar_tempo
+from interface.menu_inicial import MenuInicial
 
 LARGURA_ARENA = 800
 ALTURA_ARENA = 600
