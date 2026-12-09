@@ -253,7 +253,8 @@ class Jogo:
             f"Vida {int(self.jogador.vida)}/{int(self.jogador.vida_maxima)}   "
             f"Tempo {formatar_tempo(self.gerenciador_fases.tempo_total_partida)}  "
             f"Nivel{self.jogador.nivel}  "
-            f"XP{self.jogador.experiencia}"
+            f"XP {self.jogador.experiencia}"
+            f"/{self.jogador.experiencia_necessaria}"
         )
 
         self.tela.blit(
