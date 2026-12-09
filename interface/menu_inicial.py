@@ -58,7 +58,7 @@ class MenuInicial:
         self.largura = largura
         self.altura = altura
 
-        base_dir = Path(__file__).resolve().parent
+        base_dir = Path(__file__).resolve().parent.parent
         caminho_fundo = base_dir / "assets" / "imagens" / "fundo_menu.png"
         caminho_fonte = base_dir / "assets" / "fontes" / "cinzel.ttf"
 
