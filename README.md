@@ -69,6 +69,7 @@ IF_you_survive/
 │   ├── jogador.py             Jogador, movimento, ataque e experiência
 │   ├── inimigo.py             Inimigos e comportamento
 │   ├── arma.py                Armas e melhorias
+│   ├── demo.py                Demonstração das funcionalidades pelo terminal
 │   ├── fase.py                Duração e progresso das fases
 │   ├── cenario.py             Cenário da arena
 │   └── sistema/               Gerenciadores de fase, inimigos, armamento e colisão
@@ -92,3 +93,39 @@ IF_you_survive/
 - `ArmaCorpoACorpo` é uma classe abstrata, e Espada, Lança, Machado e Martelo herdam dela
 - O gerenciador de fases avisa os ouvintes quando uma fase termina, e o gerenciador de armamento usa esse aviso para abrir a escolha de arma
 - Exceção própria `Cooldown` para controlar o tempo entre ataques
+
+## Demonstração pelo terminal
+
+O projeto também possui um modo de demonstração pelo terminal,
+que permite testar as principais funcionalidades do jogo sem
+abrir uma janela gráfica.
+
+Para executar a demonstração, acesse a raiz do projeto e utilize:
+
+```bash
+python -m dominio.demo
+```
+
+Será apresentado um menu com as seguintes opções:
+
+| Opção | Funcionalidade |
+| --- | --- |
+| 1 | Sistema de vida |
+| 2 | Sistema de movimentação |
+| 3 | Sistema de combate |
+| 4 | Sistema de experiência |
+| 5 | Sistema de armas |
+| 6 | Sistema de inimigos |
+| 7 | Sistema de fases |
+| 0 | Sair |
+
+A demonstração utiliza as mesmas classes e métodos do jogo
+original, sem duplicar suas regras e funcionalidades.
+
+Para permitir a execução sem uma janela gráfica, foi utilizado
+o modo Headless do Pygame, configurando o driver de vídeo
+virtual `dummy` por meio de variáveis de ambiente.
+
+Dessa forma, é possível demonstrar o funcionamento das classes
+e os conceitos de Programação Orientada a Objetos diretamente
+pelo terminal, mantendo a dependência do Pygame.
