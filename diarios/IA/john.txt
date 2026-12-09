@@ -1,14 +1,40 @@
-27/11/2026 - Nos reunimos em grupo em uma primeira call no meet e definimos o esboço do projeto, traçamos a 
+27/11/2026 - 17h40
+Nos reunimos em grupo em uma primeira call no meet e definimos o esboço do projeto, traçamos a 
 ideia de um jogo em estilo de arena survival, com a dinâmica do jogador ao entrar em um cenário, ser atacado
 por uma orda de mobs que variam de acordo com o quão avançado ele está no jogo. O usuário deve derrotar essa 
 orda e a medida que consegue, também evolui suas armas e atributos. 
-
 No que foi usado IA até agora ? - A primeiro momento usamos ia somente para entendermos quais os primeiros passos
 a serem dados e para verificação da ortografia dos documentos solicitados pela orientação do trabalho. Pretendemos
 usar ia para entendermos mais sobre assuntos do pygames que ainda não dominamos, mas a principio quisemos dar os primeiros
 passos com o minímo de auxilio possivel da ia
 
-01/12/2026 - Hoje eu realizei a task de implementar atributos de vida e movimento em entidade.py. O único auxilio de i.a que tive nessa task foi
+01/12/2026 - 19h20
+Hoje eu realizei a task de implementar atributos de vida e movimento em entidade.py. O único auxilio de i.a que tive nessa task foi
 para entender melhor o conceito de ValueError, o qual eu não conhecia muito bem, e também para entender melhor como testar cada funcionlidade nova
 implementada. Em nenhum caso fiz copia e cola do código, estive pedindo a I.A somente que me guie e oriente o passo a passo mas mantendo o exercicio
 de pensar por mim mesmo.
+
+03/12/2026 – 14h30
+Consultei exemplos de movimentação de personagens utilizando Python e Pygame. Minha principal dúvida estava relacionada à movimentação baseada no tempo,
+pois queria compreender como evitar diferenças na velocidade do personagem dependendo do desempenho do computador. Pesquisei sobre o uso de `Clock.tick()`
+e da variável delta time (`dt`) para controlar melhor os movimentos.
+
+04/12/2026 – 16h00
+Utilizei a IA para esclarecer dúvidas sobre organização e relacionamento entre classes em Python. Procurei entender melhor como separar as responsabilidades
+de cada classe, evitando concentrar muitas funcionalidades em um único arquivo. Também consultei conceitos de orientação a objetos, principalmente encapsulamento,
+métodos e comunicação entre objetos.
+
+05/12/2026 – 14h15
+Pesquisei sobre o sistema de eventos do Pygame, especialmente os eventos de teclado e mouse. Busquei compreender como identificar quando uma tecla é pressionada
+e como utilizar essas informações para executar ações dentro do jogo. Também consultei exemplos de criação de botões interativos, incluindo identificação de cliques
+e mudanças visuais quando o cursor passa sobre um botão.
+
+06/12/2026 – 15h20
+Consultei conceitos sobre máquinas de estados e sua aplicação no desenvolvimento de jogos. Tive dúvidas sobre como controlar diferentes situações, como menu inicial,
+partida em andamento e tela de derrota. Pesquisei maneiras de organizar essas transições para evitar que os comandos e as atualizações da partida continuassem sendo 
+executados quando o jogo estivesse em outro estado.
+
+08/12/2026 – 14h00
+Pesquisei sobre a implementação de telas de derrota utilizando Pygame. Consultei exemplos de sobreposição de elementos na tela, utilização de fontes personalizadas,
+exibição de informações como tempo de sobrevivência e fase alcançada, além da criação de botões para reiniciar ou sair da partida. Também procurei compreender como interromper
+temporariamente a atualização dos elementos do jogo durante a tela de derrota e como estruturar o reinício de uma partida sem precisar fechar a aplicação.
