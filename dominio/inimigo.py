@@ -15,7 +15,7 @@ class Inimigo(Entidade):
         largura=32,
         altura=32,
         dano=5,
-        experiencia_fornecida=10,
+        experiencia_fornecida=20,
         velocidade_ataque=1.0,
         distancia_ataque=35.0
     ):
