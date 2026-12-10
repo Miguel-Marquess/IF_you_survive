@@ -1,6 +1,6 @@
 import pygame
 
-from dominio.cenario import Cenario
+from interface.cenario import Cenario
 from dominio.jogador import Jogador
 from dominio.arma import Espada, Lanca, Machado, Martelo
 from dominio.sistema.gerenciador_fase import GerenciadorFases
