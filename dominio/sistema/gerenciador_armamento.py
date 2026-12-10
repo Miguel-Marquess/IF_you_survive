@@ -28,9 +28,7 @@ class EscolhaArma:
 
         for arma in value:
             self.__armas[arma.nome] = {}
-
             self.__armas[arma.nome]['objeto'] = arma
-
             rect_card = arma.image.get_rect().inflate(40, 40)
 
             rect_card.topleft = (posicao_card, y)
@@ -54,7 +52,7 @@ class EscolhaArma:
         for atributo, valor in arma.info_arma().items():
 
             texto = self._fonte.render(
-                f'{atributo} : {valor}',
+                f'{atributo} : {valor}', 
                 True,
                 (255, 255, 255)
             )
@@ -299,25 +297,16 @@ class GerenciadorArmamento(EscolhaArma, Alertante):
         ):
 
             for dados in self.armas.values():
-
                 if dados['rect_card'].collidepoint(evento.pos):
-
                     arma = dados['objeto']
-
                     if arma._equipada:
-
                         arma.melhorar()
-
                         self._implementar_atributos_armas(
                             arma=arma
                         )
-
                     else:
-
                         self._jogador.equipar_arma(arma)
-
                     self._aguardando_escolha = False
-
                     return True
 
         return False

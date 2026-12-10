@@ -144,7 +144,7 @@ class Jogador(ColisaoMixin, Entidade):
         """Atualiza o nível do jogador e melhora seus atributos."""
         self._nivel += 1
         self._dano_bonus += 2
-        self._vida_maxima += 10
+        self._vida_maxima += 35
         self._vida = self._vida_maxima
         self._experiencia_necessaria = int(self._experiencia_necessaria * 1.5)
 
