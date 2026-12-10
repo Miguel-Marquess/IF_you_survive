@@ -54,8 +54,23 @@ Opcionalmente, o else roda apenas se tudo der certo no try, e o finally executa 
    ou criar seus próprios tipos de erro herdando da classe Exception."
 
 
-Data e hora:08:53
+Data e hora: 09/12/2026 08:53
 Ferramenta e modelo: CHatGPT(gpt 6.2)
 Prompt (literal): "Revise o repositório e veja se tem algum método sem docsstring "
 Resposta (resumo): "Não encontrei nenhum método ou função sem docstring nos arquivos 
 Python que consegui analisar."
+
+Data e hora:09/12/2026  18:00
+Ferramenta e modelo: CHatGPT(gpt 6.2)
+Prompt (literal): "Como implementar um mini teste de todos os sistemas, sem ser necessário abrir uma tela do pygame? 
+algumas classes recebem componentes do próprio pygame e por isso eles só conseguem ser instanciados se tiver uma tela do pygamme inicializada "
+Resposta (resumo): "Para realizar pequenos testes de todos os sistemas sem abrir uma janela gráfica, 
+podemos utilizar o modo Headless do Pygame, configurando o driver de vídeo virtual dummy por meio da biblioteca os do Python."
+
+Data e hora:09/12/2026  18:40
+Ferramenta e modelo: CHatGPT(gpt 6.2)
+Prompt (literal): "Como funcionna isso ? "
+Resposta (resumo): "Para executar o Pygame sem abrir uma janela gráfica, podemos utilizar o modo Headless, configurando um driver de vídeo virtual chamado dummy. 
+Essa configuração é realizada por meio da biblioteca os do Python, utilizando os.environ para modificar as variáveis de ambiente que serão utilizadas pela SDL, b
+iblioteca responsável pelo gerenciamento de vídeo e áudio do Pygame.
+Ao definir SDL_VIDEODRIVER como dummy, informamos ao Pygame que ele deve utilizar um driver de vídeo virtual em vez do driver convencional. Depois, inicializamos o Pygame com pygame.init() e criamos uma superfície de vídeo de 1 × 1 pixel utilizando pygame.display.set_mode((1, 1)). Como o driver é virtual, nenhuma janela gráfica é exibida."
