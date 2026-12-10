@@ -76,7 +76,7 @@ class GerenciadorInimigo:
         largura = self._largura_arena - 36
         altura = self._altura_arena - 36
 
-        borda = random.choice(["cima", "baixo", "esquerda", "direita"])
+        borda = random.choice(["cima", "baixreturn [alvo for alvo in alvos if not alvo.esta_vivo()]o", "esquerda", "direita"])
 
         if borda == "cima":
             x = random.randint(0, largura)
